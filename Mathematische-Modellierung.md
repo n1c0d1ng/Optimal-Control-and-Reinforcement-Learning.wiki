@@ -1,7 +1,511 @@
+## Modellierung Roboterdynamiken
+
+$$
+\begin{align*}
+    \underbrace{f - mg}_{\textsf{Kräftebilanz}} 
+    = \underbrace{m \ddot{x}}_{\textsf{Newtons 2nd Law}} 
+    &= \frac{\mathrm{d}}{\dt} \left[m \rot{\dot{x}} \right] \\
+    f - \frac{\mathrm{\partial}}{\partial x} 
+    \underbrace{
+        \left[ mg x(t) \right]
+        }_{\textsf{Potenzielle Energie }V} 
+    &= \frac{\mathrm{d}}{\dt} \rot{\frac{\partial}{\partial \dot{x}}} 
+    \underbrace{
+        \left[m \rot{ \frac{1}{2} \dot{x}(t)^2} \right]
+        }_{\textsf{kinetische Energie } T} \\
+    f \dunkelgelb{- \frac{\partial V}{\partial x}} 
+    = \frac{\mathrm{d}}{\dt} \rot{\frac{\partial T}{\partial \dot{x}}}
+    &\Rightarrow
+    f = \frac{\mathrm{d}}{\dt} \rot{\frac{\partial L}{\partial \dot{x}}} 
+    - \dunkelgelb{\frac{\partial L}{\partial x}} 
+\end{align*}
+$$
+
+Wobei $L = T - V = \frac{1}{2}m \dot{x}(t)^2 -mg x(t)$ gilt.
+Für generalisierte Koordinaten $\textbf{q} = \theta \in \mathbb{R}^n$
+
+$$
+\begin{align*}
+\frac{d}{dt} \left( \frac{\partial T}{\partial \dot{\textbf{q}}_{i}}  \right) 
+- \frac{\partial T}{\partial \textbf{q}_i}  
++ \frac{\partial V}{\partial \textbf{q}_i} 
+= \tau_i \quad i=1, \cdots , n
+\end{align*}
+$$
+
+
+Für die kinetische Energie eines starren Körpers gilt:
+
+$$
+\begin{align*}
+    T 
+    &= \frac{1}{2} m \textbf{v}^T \textbf{v} 
+    + \frac{1}{2} \boldsymbol{\omega}^T I \boldsymbol{\omega}
+\end{align*}
+$$
+
+Wobei $\textbf{v}$ die Geschwindigkeit des Schwerpunkts, 
+$\boldsymbol{\omega}$ die Winkelgeschwindigkeit 
+und $I$ der Trägheitstensor bezüglich des Schwerpunkts ist.
+Für den Trägheitstensor gilt:
+
+$$
+\begin{align}
+    I = \int_V \rho(\textbf{r}) 
+    [(\textbf{r} \cdot \textbf{r}) \textbf{1} 
+    - \textbf{r} \otimes \textbf{r}] \mathrm{d}V \label{eq:traegheitstensor}
+\end{align}
+$$
+
+Für ein Mehrkörpersystem mit generalisierten 
+Koordinaten $\textbf{q}$ lässt sich die Gesamtenergie in 
+kompakter Form schreiben als:
+
+$$
+\begin{align*}
+T &= \frac{1}{2} \dot{\textbf{q}}^T M(\textbf{q}) \dot{\textbf{q}}
+\end{align*}
+$$
+
+wobei $M(\textbf{q})$ die konfigurationsabhängige Massenmatrix ist, 
+die alle Massen und Trägheiten der einzelnen Glieder erfasst.
+Für die Geschwindigkeiten gilt mittels der Kettenregel:
+
+$$
+\begin{align*}
+    \textbf{v} = J_v(\textbf{q}) \dot{\textbf{q}} \quad \text{und} \quad
+    \boldsymbol{\omega} = J_\omega(\textbf{q}) \dot{\textbf{q}}
+    \quad
+    J_v = \frac{\partial \textbf{r}}{\partial \textbf{q}} 
+    \quad \text{und} \quad  
+    J_\omega = \frac{\partial \boldsymbol{\omega}}{\partial \dot{\textbf{q}}}
+\end{align*}
+$$
+
+Einsetzen in die kinetische Energie liefert:
+
+$$
+\begin{align*}
+    T 
+    &= \frac{1}{2} m (J_v \dot{\textbf{q}})^T (J_v \dot{\textbf{q}}) 
+    + \frac{1}{2} (J_\omega \dot{\textbf{q}})^T I (J_\omega \dot{\textbf{q}}) \\
+    &= \frac{1}{2} \dot{\textbf{q}}^T (m J_v^T J_v) \dot{\textbf{q}} 
+    + \frac{1}{2} \dot{\textbf{q}}^T (J_\omega^T I J_\omega) \dot{\textbf{q}} \\
+    &= \frac{1}{2} \dot{\textbf{q}}^T 
+    \underbrace{\left( m J_v^T J_v + J_\omega^T I J_\omega \right)}_{M(\textbf{q})} 
+    \dot{\textbf{q}}
+\end{align*}
+$$
+
+Die Gesamtenergie setzt sich zusammen aus der Summe der Energien aller $n$ Glieder:
+
+$$
+\begin{align*}
+    M(\textbf{q}) 
+    &=
+    \sum_{i=1}^n m_i J_{v_i}^T J_{v_i} + J_{\omega_i}^T I_i J_{\omega_i} 
+\end{align*}
+$$
+
 ##  Two Link Revolute Manipulator
 
 <p align="center">
-  <img src=".[/images/tikzgraphik.svg](https://github.com/user-attachments/assets/de56cbcf-7819-44b9-a028-ebb1bc0afab3)" width="400" />
+  <img src="https://github.com/user-attachments/assets/de56cbcf-7819-44b9-a028-ebb1bc0afab3" width="600" />
 </p>
+
+Für die Koordinaten der Schwerpunkte gilt:
+
+$$
+\begin{align*}
+    \begin{pmatrix}
+        x_1 \\
+        y_1 \\
+        z_1
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        a_1 \cdot \cos(\gruen{\theta_1}) \\
+        a_1 \cdot \sin(\gruen{\theta_1}) \\
+        0
+    \end{pmatrix}
+    \quad
+    \begin{pmatrix}
+        x_2 \\
+        y_2 \\  
+        z_2
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        l_1 \cdot \cos(\gruen{\theta_1}) 
+        + a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
+        l_1 \cdot \sin(\gruen{\theta_1}) 
+        + a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
+        0
+    \end{pmatrix}
+\end{align*}
+$$
+
+### Formulierung der Massenmatrix
+
+Für die Massenmatrix gilt hier:
+
+$$
+\begin{align*}
+    M(\textbf{q}) 
+    = m_1 J_{v_{\gruen{1}}}^T J_{v_{\gruen{1}}} 
+    + J_{\omega_{\gruen{1}}}^T I_1 J_{\omega_{\gruen{1}}}  
+    + m_2 J_{v_{\dunkelrot{2}}}^T J_{v_{\dunkelrot{2}}} 
+    + J_{\omega_{\dunkelrot{2}}}^T I_2 J_{\omega_{\dunkelrot{2}}} 
+\end{align*}
+$$
+
+Hierbei bezeichnet $J$ die Jacobi-Matrix, $I_i$ das Trägheitstensor und $m_i$ die Masse des $i$-ten Links.
+
+$$
+\begin{align*}
+    J_{v_1} &=
+    \frac{\partial \textbf{r}_1}{\partial \textbf{q}}
+    =
+    \frac{\partial (x_1,y_1,z_1)}{\partial (\gruen{\theta_1}, \dunkelrot{\theta_2})}
+    =
+    \begin{pmatrix}
+        \frac{\partial x_1}{\partial \gruen{\theta_1}} 
+        & \frac{\partial x_1}{\partial \dunkelrot{\theta_2}} \\
+        \frac{\partial y_1}{\partial \gruen{\theta_1}} 
+        & \frac{\partial y_1}{\partial \dunkelrot{\theta_2}} \\
+        \frac{\partial z_1}{\partial \gruen{\theta_1}} 
+        & \frac{\partial z_1}{\partial \dunkelrot{\theta_2}} 
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        -a_1 \sin(\gruen{\theta_1}) & 0 \\
+        a_1 \cos(\gruen{\theta_1}) & 0 \\
+        0 & 0
+    \end{pmatrix}
+    \\
+    J_{v_2} &=
+    \frac{\partial \textbf{r}_2}{\partial \textbf{q}}
+    =
+    \frac{\partial (x_2,y_2,z_2)}{\partial (\gruen{\theta_1}, \dunkelrot{\theta_2})}
+    =
+    \begin{pmatrix}
+        \frac{\partial x_2}{\partial \gruen{\theta_1}} 
+        & \frac{\partial x_2}{\partial \dunkelrot{\theta_2}} \\
+        \frac{\partial y_2}{\partial \gruen{\theta_1}} 
+        & \frac{\partial y_2}{\partial \dunkelrot{\theta_2}} \\
+        \frac{\partial z_2}{\partial \gruen{\theta_1}}
+        & \frac{\partial z_2}{\partial \dunkelrot{\theta_2}}
+    \end{pmatrix} 
+    =
+    \begin{pmatrix}
+        -l_1 \sin(\gruen{\theta_1}) - a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
+        & -a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
+        l_1 \cos(\gruen{\theta_1}) + a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
+        & a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
+        0 & 0
+    \end{pmatrix}
+\end{align*}
+$$
+
+Für das Matrizenprodukt $J_{v_1}^T J_{v_1}$ gilt:
+
+$$
+\begin{align*}
+    J_{v_1}^T J_{v_1} 
+    &=
+    \begin{pmatrix}
+        -a_1 \sin(\gruen{\theta_1}) & a_1 \cos(\gruen{\theta_1}) & 0 \\
+        0 & 0 & 0
+    \end{pmatrix}
+    \cdot
+    \begin{pmatrix}
+        -a_1 \sin(\gruen{\theta_1}) & 0 \\
+        a_1 \cos(\gruen{\theta_1}) & 0 \\
+        0 & 0
+    \end{pmatrix}
+    \\
+    &=
+    \begin{pmatrix}
+        a_1^2 \sin^2(\gruen{\theta_1}) + a_1^2 \cos^2(\gruen{\theta_1}) & 0 \\
+        0 & 0
+    \end{pmatrix}
+    \\
+    &=
+    \begin{pmatrix}
+        a_1^2 & 0 \\
+        0 & 0
+    \end{pmatrix}
+\end{align*}
+$$
+
+Für das Matrizenprodukt $J_{v_2}^T J_{v_2}$ gilt:
+
+$$
+\begin{align*}
+    J_{v_2}^T J_{v_2} 
+    &=
+    \begin{pmatrix}
+        -l_1 \sin(\gruen{\theta_1}) - a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
+        & l_1 \cos(\gruen{\theta_1}) + a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
+        & 0 \\
+        -a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
+        & a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2})
+        & 0
+    \end{pmatrix}
+    \\
+    &\quad \cdot
+    \begin{pmatrix}
+        -l_1 \sin(\gruen{\theta_1}) - a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
+        & -a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
+        l_1 \cos(\gruen{\theta_1}) + a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
+        & a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
+        0 & 0
+    \end{pmatrix}
+    \\
+    &=
+    \begin{pmatrix}
+        (l_1^2 + a_2^2 + 2 l_1 a_2  \cos(\dunkelrot{\theta_{2}})) 
+        & (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) \\
+        (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) 
+        & a_2^2
+    \end{pmatrix}
+\end{align*}
+$$
+
+Für die Winkelgeschwindigkeiten setzen wir   
+$\bm{\omega}_1 = \begin{pmatrix}0 & 0 & \gruen{\theta_1'}\end{pmatrix}^T$ und 
+$\bm{\omega}_2 = \begin{pmatrix} 0 & 0 &\gruen{\theta_1'} + \dunkelrot{\theta_2'}\end{pmatrix}^T$.
+
+$$
+\begin{align*}
+    J_{\omega_1} &=
+    \frac{\partial \bm{\omega}_1}{\partial \dot{\textbf{q}}}
+    =
+    \frac{\partial (\omega_1)}{\partial (\gruen{\theta_1}', \dunkelrot{\theta_2}')}
+    =
+    \begin{pmatrix}
+        0 & 0 \\
+        0 & 0 \\
+        \frac{\partial \omega_1}{\partial \gruen{\theta_1}'} 
+        & \frac{\partial \omega_1}{\partial \dunkelrot{\theta_2}'} 
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        0 & 0 \\
+        0 & 0 \\
+        \gruen{1} & \dunkelrot{0}
+    \end{pmatrix}
+    \\
+    J_{\omega_2} &=
+    \frac{\partial \bm{\omega}_2}{\partial \dot{\textbf{q}}}
+    =
+    \frac{\partial (\omega_2)}{\partial (\gruen{\theta_1}', \dunkelrot{\theta_2}')}
+    =
+    \begin{pmatrix}
+        0 & 0 \\
+        0 & 0 \\
+        \frac{\partial \omega_2}{\partial \gruen{\theta_1}'} 
+        & \frac{\partial \omega_2}{\partial \dunkelrot{\theta_2}'} 
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        0 & 0 \\
+        0 & 0 \\
+        \gruen{1} & \dunkelrot{1}
+    \end{pmatrix}
+\end{align*}
+$$
+
+Für den Trägheitstensor $I_i$ gilt:
+
+$$
+\begin{align*}
+    I = 
+    \begin{pmatrix}
+        I_{xx} & I_{xy} & I_{xz} \\
+        I_{yx} & I_{yy} & I_{yz} \\
+        I_{zx} & I_{zy} & I_{zz}
+    \end{pmatrix}   
+    =
+    \begin{pmatrix}
+        \int (y^2 + z^2) \mathrm{d}m & -\int xy \mathrm{d}m & -\int xz \mathrm{d}m \\
+        -\int yx \mathrm{d}m & \int (x^2 + z^2) \mathrm{d}m & -\int yz \mathrm{d}m \\
+        -\int zx \mathrm{d}m & -\int zy \mathrm{d}m & \int (x^2 + y^2) \mathrm{d}m
+    \end{pmatrix}
+\end{align*}
+$$
+
+Für symmetrische Körper (z.B. Zylinder, Kugel, Quader) gilt: $I_{xy} = I_{xz} = I_{yz} = 0$ also erhalten wir eine Diagonalmatrix. 
+
+$$
+\begin{align*}
+    I_i 
+    =
+    \begin{pmatrix}
+        \int_ y^2 \mathrm{d}m & 0 & 0 \\
+        0 & \int x^2 \mathrm{d}m & 0 \\
+        0 & 0 & \int (x^2 + y^2) \mathrm{d}m
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        \int_V \rho y^2 \mathrm{d}V & 0 & 0 \\
+        0 & \int_V \rho x^2 \mathrm{d}V & 0 \\
+        0 & 0 & \int_V \rho (x^2 + y^2) \mathrm{d}V
+    \end{pmatrix}
+\end{align*}
+$$
+
+Für die Massenmatrix $M(\textbf{q})$ gilt somit:
+
+$$
+\begin{align*}
+    M(\textbf{q}) 
+    &= m_1 J_{v_{\gruen{1}}}^T J_{v_{\gruen{1}}} 
+    + J_{\omega_{\gruen{1}}}^T I_1 J_{\omega_{\gruen{1}}}  
+    + m_2 J_{v_{\dunkelrot{2}}}^T J_{v_{\dunkelrot{2}}} 
+    + J_{\omega_{\dunkelrot{2}}}^T I_2 J_{\omega_{\dunkelrot{2}}}    
+    \\
+    &=
+    m_1 
+    \begin{pmatrix}
+        a_1^2 & 0 \\
+        0 & 0
+    \end{pmatrix}
+    +
+    \underbrace{
+        \begin{pmatrix}
+            0 & 0 & \gruen{1} \\
+            0 & 0 & \dunkelrot{0}
+        \end{pmatrix}
+        \cdot
+        \begin{pmatrix}
+            I_{1,xx} & 0 & 0 \\
+            0 & I_{1,yy} & 0 \\
+            0 & 0 & I_{1,zz}
+        \end{pmatrix}}_{
+        = 
+        \begin{pmatrix}
+            0 & 0 & I_{1,zz} \\
+            0 & 0 & 0
+        \end{pmatrix}
+    }
+    \cdot   
+    \begin{pmatrix}
+        0 & 0 \\
+        0 & 0 \\
+        \gruen{1} & \dunkelrot{0}
+    \end{pmatrix}
+    \\
+    &\quad +
+    m_2
+    \begin{pmatrix}
+        (l_1^2 + a_2^2 + 2 l_1 a_2  \cos(\dunkelrot{\theta_{2}})) 
+        & (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) \\
+        (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) 
+        & a_2^2
+    \end{pmatrix}
+    \\
+    &\quad +
+    \underbrace{
+        \begin{pmatrix}
+            0 & 0 & \gruen{1} \\
+            0 & 0 & \dunkelrot{1}
+        \end{pmatrix}
+        \cdot
+        \begin{pmatrix}
+            I_{2,xx} & 0 & 0 \\
+            0 & I_{2,yy} & 0 \\
+            0 & 0 & I_{2,zz}
+        \end{pmatrix}}_{
+        = 
+        \begin{pmatrix}
+            0 & 0 & I_{2,zz} \\
+            0 & 0 & I_{2,zz}
+        \end{pmatrix}
+    }   
+    \cdot
+    \begin{pmatrix}
+        0 & 0 \\
+        0 & 0 \\
+        \gruen{1} & \dunkelrot{1}
+    \end{pmatrix}
+    \\
+    &=
+    \begin{pmatrix}
+        m_1 a_1^2 + I_{1,zz} + m_2 \cdot (l_1^2 + a_2^2 + 2 l_1 a_2  \cos(\dunkelrot{\theta_{2}})) + I_{2,zz}
+        & m_2 (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) +I_{2,zz}  \\
+        m_2 (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) + I_{2,zz}
+        & m_2 a_2^2 +I_{2,zz} 
+    \end{pmatrix}
+\end{align*}
+$$
+
+Die Trägheitselemente $I_{i,xx}$ und $I_{i,yy}$ sind nicht relevant.
+Für unser Model verwenden wir den Standardansatz eines 
+dünnen Stabes der Länge $l_i$ und Masse $m_i$. 
+Somit gilt $z= y \approx 0$ und wir erhalten: $I_{i,xx} = I_{i,yy} =0$
+
+$$
+\begin{align*}
+    I_{i,zz} \approx \int_{-\frac{l_{i}}{2}}^{\frac{l_{i}}{2}} 
+    \underbrace{\rho}_{\frac{m_{i}}{l_{i}}} x^2 \mathrm{d}x
+    = \frac{1}{3} \cdot \frac{m_{i}}{l_{i}} 
+    \cdot 
+    \left[ 
+        \left( \frac{l_{i}}{2} \right)^3 -  \left( -\frac{l_{i}}{2} \right)^3 
+    \right]
+    = \frac{1}{12} m_{i} l_{i}^{2}
+    \Rightarrow
+    I_i     
+    = 
+    \begin{pmatrix}
+        0 & 0 & 0 \\
+        0 & 0 & 0 \\
+        0 & 0 & \frac{1}{12} m_{i} l_{i}^{2}
+    \end{pmatrix}
+\end{align*}
+$$
+
+### Coriolis Matrix
+
+Für die partiellen Ableitungen der kinetischen Energie 
+$T(\textbf{q}, \dot{\textbf{q}}) = \frac{1}{2} \dot{\textbf{q}}^T M(\textbf{q}) \dot{\textbf{q}}$ gilt:
+
+$$
+\begin{align*}
+    \frac{\partial T}{\partial \gruen{\theta_{1}}}
+    &= 
+    \frac{1}{2}  \frac{\partial M_{11}}{\partial \gruen{\theta_{1}}} 
+    \gruen{\theta_{1}'}^2 
+    + \frac{\partial M_{12}}{\partial \gruen{\theta_{1}}} \gruen{\theta_{1}'} 
+    \dunkelrot{\theta_{2}'} 
+    + \frac{1}{2} \frac{\partial M_{22}}{\partial \gruen{\theta_{1}}} 
+    \dunkelrot{\theta_{2}'}(t)^2
+    \\
+    \frac{\partial T}{\partial \dunkelrot{\theta_{2}}}
+    &= 
+    \frac{1}{2} \frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}} \gruen{\theta_{1}'}^2
+    + \frac{\partial M_{12}}{\partial \dunkelrot{\theta_{2}}} \gruen{\theta_{1}'} \dunkelrot{\theta_{2}'} 
+    + \frac{1}{2} \frac{\partial M_{22}}{\partial \dunkelrot{\theta_{2}}} \dunkelrot{\theta_{2}'}(t)^2
+    \\
+    \frac{\partial T}{\partial \gruen{\theta_{1}'}} 
+    &= M_{\gruen{1 1}} \gruen{\theta_{1}'} + M_{\gruen{1}\dunkelrot{2}}  \dunkelrot{\theta_{2}'}
+    \\
+    \frac{\partial T}{\partial \dunkelrot{\theta_{2}'}} 
+    &=
+    M_{\gruen{1}\dunkelrot{2}} \gruen{\theta_{1}'} + M_{\dunkelrot{22}} \dunkelrot{\theta_{2}'}
+\end{align*}
+$$
+
+Für die zeitlichen Ableitungen der Größen gilt 
+
+$$
+\begin{align*}
+\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial {\theta_{1}'}} &= \frac{\mathrm{d}}{dt} M_{11} \cdot {\theta_{1}'} + M_{11} {\theta_{1}''} + \frac{\mathrm{d}}{dt} M_{{1}{2}} \cdot {\theta_{2}'} + M_{{1}{2}} {\theta_{2}''} \\
+&= \left[ \frac{\partial M_{11}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{11}}{\partial \theta_{2}} \theta_{2}' \right] \cdot {\theta_{1}'} + M_{11} {\theta_{1}''} + \left[ \frac{\partial M_{12}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{12}}{\partial \theta_{2}} \theta_{2}' \right] \cdot {\theta_{2}'} + M_{12} {\theta_{2}''} \\
+&= \frac{\partial M_{11}}{\partial \theta_{1}} {\theta_{1}'}^2 + \frac{\partial M_{11}}{\partial {\theta_{2}}} {\theta_{1}'} { \theta_{2}'} +  M_{11} {\theta_{1}''} + \frac{\partial M_{12}}{\partial {\theta_{1}}} {\theta_{1}'} {\theta_{2}'} + \frac{\partial M_{12}}{\partial \theta_2} {\theta_{2}'}^2 + M_{12} {\theta_{2}''}
+\end{align*}
+$$
+
 
 
