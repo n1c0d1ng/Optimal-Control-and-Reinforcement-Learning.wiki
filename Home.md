@@ -4,8 +4,8 @@
 - [Optimal Control](#optimal-control)
 - [Reinforcement Learning](#reinforcement-learning)
 
-# Mathematische Modellierung
+# [[Mathematische Modellierung]]
 
-# Optimal Control
+# [[Optimal Control]]
 
-# Reinforcement Learning
+# [[Reinforcement Learning]]
