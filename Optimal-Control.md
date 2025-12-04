@@ -27,7 +27,7 @@ $$
 mit x \in W_{1,\infty}^{n_{x}}([t_0,t_f]), u \in L_{\infty}^{n_{u}}([t_0,t_f])$ und 
 
 $$
-\dot{x}(t) = f(t,x(t),u(t)), \quad x(t_0) = x_0, \quad u(t) \in \mathcal{U} \text{ a.e. } t \in [t_0,t_f]
+x'(t) = f(t,x(t),u(t)), \quad x(t_0) = x_0, \quad u(t) \in \mathcal{U} \text{ a.e. } t \in [t_0,t_f]
 $$
 
 ##  Hamilton-Jacobi-Bellmann Gleichung
@@ -71,7 +71,7 @@ Die Value-Function $V(x,t)$ beschreibt die minimalen Kosten von Zustand $x$ zum 
 > Im Grenzübergang $h \to 0$ erhalten wir
 > 
 > $$
-> 0 \leq \lim_{h \to 0}  \frac{1}{h}  \int_{t}^{t+h} L(s,x(s),u(s)) ds + \lim_{h \to 0} \frac{ V(x(t+h),t+h) - V(x,t) }{h} = L(t,x(t),u(t)) + \underbrace{\frac{\partial V}{\partial t}  + \frac{\partial V}{\partial x} \cdot x'(t)}_{\frac{\mathrm{d}}{dt} V(x(t),t)} 
+> 0 \leq \lim_{h \to 0}  \frac{1}{h}  \int_{t}^{t+h} L[s] ds + \lim_{h \to 0} \frac{ V(x(t+h),t+h) - V(x,t) }{h} =  L[t] + \underbrace{\frac{\partial V}{\partial t}  + \frac{\partial V}{\partial x} \cdot x'(t)}_{\frac{\mathrm{d}}{dt} V(x(t),t)} 
 > $$
 > 
 > Systemdynamik $\dot{x} = f(t,x,u)$ und Minimierung bezüglich $u$ liefert die Gleichheit
