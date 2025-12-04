@@ -499,13 +499,104 @@ $$
 
 Für die zeitlichen Ableitungen der Größen gilt 
 
+
+$$
+\begin{aligned}
+\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial \theta_{1}'} &= \frac{\mathrm{d}}{dt} M_{11}\,\theta_{1}' + M_{11}\,\theta_{1}'' + \frac{\mathrm{d}}{dt} M_{12}\,\theta_{2}' + M_{12} \cdot \theta_{2}'' \\
+&= \left[ \frac{\partial M_{11}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{11}}{\partial \theta_{2}} \theta_{2}' \right]\theta_{1}' + M_{11}\,\theta_{1}'' + \left[ \frac{\partial M_{12}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{12}}{\partial \theta_{2}} \theta_{2}' \right]\theta_{2}' + M_{12}\,\theta_{2}'' \\
+&= \frac{\partial M_{11}}{\partial \theta_{1}} (\theta_{1}')^2 + \frac{\partial M_{11}}{\partial \theta_{2}} \theta_{1}' \theta_{2}' + M_{11}\cdot \theta_{1}'' + \frac{\partial M_{12}}{\partial \theta_{1}} \theta_{1}' \theta_{2}' + \frac{\partial M_{12}}{\partial \theta_{2}} (\theta_{2}')^2 + M_{12}\,\theta_{2}'' \\
+&= \frac{\partial M_{11}}{\partial \theta_{1}} (\theta_{1}')^2 + {} \left[\frac{\partial M_{11}}{\partial \theta_2} + \frac{\partial M_{12}}{\partial \theta_{1}}\right] \cdot \theta_{1}' \theta_{2}' + \frac{\partial M_{12}}{\partial \theta_{2}} (\theta_{2}')^2 + M_{11}\cdot \theta_{1}'' + M_{12} \cdot \theta_{2}''
+\end{aligned}
+$$
+
+Weiter gilt 
+
+$$
+\begin{aligned}
+\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial \theta_{2}'} 
+&= \underbrace{\left[\frac{\partial M_{12}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{12}}{\partial \theta_{2}} \theta_{2}' \right]}_{\frac{\mathrm{d}}{dt} M_{12}} \cdot \theta_{1}' + M_{12} \theta_{1}'' + \underbrace{\left[\frac{\partial M_{22}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{22}}{\partial \theta_{2}} \theta_{2}' \right]}_{\frac{\mathrm{d}}{dt} M_{22}} \cdot \theta_{2}' + M_{22} \theta_{2}'' \\
+&= \frac{\partial M_{12}}{\partial \theta_{1}}  (\theta_{1}')^2 + \frac{\partial M_{12}}{\partial \theta_{2}} \theta_{1}' \theta_{2}' + M_{12} \theta_{1}'' + \frac{\partial M_{22}}{\partial \theta_{1}} \theta_{1}' \theta_{2}' + \frac{\partial M_{22}}{\partial \theta_{2}}  (\theta_{2}')^2 + M_{22} \theta_{2}''
+\end{aligned}
+$$
+
 $$
 \begin{align*}
-\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial {\theta_{1}'}} &= \frac{\mathrm{d}}{dt} M_{11} \cdot {\theta_{1}'} + M_{11} {\theta_{1}''} + \frac{\mathrm{d}}{dt} M_{{1}{2}} \cdot {\theta_{2}'} + M_{{1}{2}} {\theta_{2}''} \\
-&= \left[ \frac{\partial M_{11}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{11}}{\partial \theta_{2}} \theta_{2}' \right] \cdot {\theta_{1}'} + M_{11} {\theta_{1}''} + \left[ \frac{\partial M_{12}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{12}}{\partial \theta_{2}} \theta_{2}' \right] \cdot {\theta_{2}'} + M_{12} {\theta_{2}''} \\
-&= \frac{\partial M_{11}}{\partial \theta_{1}} {\theta_{1}'}^2 + \frac{\partial M_{11}}{\partial {\theta_{2}}} {\theta_{1}'} { \theta_{2}'} +  M_{11} {\theta_{1}''} + \frac{\partial M_{12}}{\partial {\theta_{1}}} {\theta_{1}'} {\theta_{2}'} + \frac{\partial M_{12}}{\partial \theta_2} {\theta_{2}'}^2 + M_{12} {\theta_{2}''}
+    \frac{\mathrm{d}}{\dt} \frac{\partial T}{\partial \gruen{\theta_{1}'}}  - \frac{\partial T}{\partial \gruen{\theta_{1}}}
+    &=
+    \left[ \frac{\partial M_{11}}{\partial \gruen{\theta_{1}}} - \frac{1}{2}  \frac{\partial M_{11}}{\partial \gruen{\theta_{1}}} \right] \gruen{\theta_{1}'}^2
+    + \left[ \frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}} + \frac{\partial M_{12}}{\partial \gruen{\theta_{1}}} -  \frac{\partial M_{12}}{\partial \gruen{\theta_{1}}} \right] \gruen{\theta_{1}'} \dunkelrot{ \theta_{2}'} 
+    + \left[\frac{\partial M_{12}}{\partial \dunkelrot{\theta_{2}}} - \frac{1}{2} \frac{\partial M_{22}}{\partial \gruen{\theta_{1}}} \right] \dunkelrot{\theta_{2}'}^2 \\
+    & \quad
+    +  M_{\gruen{1 1}} \gruen{\theta_{1}''} 
+    + M_{\gruen{1}\dunkelrot{2}} \dunkelrot{\theta_{2}''}
+\end{align*}
+$$
+
+$$
+\begin{align*}
+\frac{\mathrm{d}}{\dt} \frac{\partial T}{\partial \dunkelrot{\theta_{2}'}} - \frac{\partial T}{\partial \dunkelrot{\theta_{2}}}
+&= \left[ \frac{\partial M_{12}}{\partial \gruen{\theta_{1}}} - \frac{1}{2} \frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}} \right] \gruen{\theta_{1}'}^2 + \left[ \frac{\partial M_{12}}{\partial \dunkelrot{\theta_{2}}} + \frac{\partial M_{22}}{\partial \gruen{\theta_{1}}} - \frac{\partial M_{12}}{\partial \dunkelrot{\theta_{2}}} \right] \gruen{\theta_{1}'} \dunkelrot{\theta_{2}'} + \left[ \frac{\partial M_{22}}{\partial \dunkelrot{\theta_{2}}} - \frac{1}{2} \frac{\partial M_{22}}{\partial \dunkelrot{\theta_{2}}} \right]  \dunkelrot{\theta_{2}'}^2  + M_{\gruen{1}\dunkelrot{2}} \gruen{\theta_{1}''} + D_{\dunkelrot{22}} \dunkelrot{\theta_{2}''} \\
+&=\underbrace{\left[ \frac{\partial M_{12}}{\partial \gruen{\theta_{1}}} \gruen{\theta_{1}'} - \frac{1}{2} \frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}} \gruen{\theta_{1}'} \right]}_{C_{\dunkelrot{2}\gruen{1}}} \gruen{\theta_{1}'} + \underbrace{\left[ \frac{1}{2} \frac{\partial M_{22}}{\partial \dunkelrot{\theta_{2}}}  \dunkelrot{\theta_{2}'} + \frac{\partial M_{22}}{\partial \gruen{\theta_{1}}} \gruen{\theta_{1}'} \right]}_{C_{\dunkelrot{22}}} \dunkelrot{\theta_{2}'} + M_{\gruen{1}\dunkelrot{2}} \gruen{\theta_{1}''} + M_{\dunkelrot{22}} \dunkelrot{\theta_{2}''}
+\end{align*}
+$$
+
+Für die Einträge der Matrix $C$ gilt
+
+$$
+\begin{align*}
+C_{11} &= \frac{1}{2}  \underbrace{\frac{\partial M_{11}}{\partial \gruen{\theta_{1}}} }_{= 0} \gruen{\theta_{1}'} + \underbrace{\frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}}}_{ =  -2m_2 l_1 a_2 \sin(\dunkelrot{\theta_2})} \dunkelrot{ \theta_{2}'} = -2m_2 l_1 a_2 \sin(\dunkelrot{\theta_2}) \dunkelrot{ \theta_{2}'} \\
+C_{12} &=
+\underbrace{\frac{\partial M_{12}}{\partial \dunkelrot{\theta_{2}}}}_{= - m_2 l_1 a_2 \sin(\dunkelrot{\theta_2})} \dunkelrot{\theta_{2}'} - \frac{1}{2} \underbrace{\frac{\partial M_{22}}{\partial \gruen{\theta_{1}}}}_{ = 0} \dunkelrot{\theta_{2}'}=- m_2 l_1 a_2 \sin(\dunkelrot{\theta_2}) \dunkelrot{\theta_{2}'}\\
+C_{21} &= \underbrace{\frac{\partial M_{12}}{\partial \gruen{\theta_{1}}}}_{= 0} \gruen{\theta_{1}'} - \frac{1}{2} \underbrace{\frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}}}_{= -2m_2 l_1 a_2 \sin(\dunkelrot{\theta_2}) } \gruen{\theta_{1}'}=m_2 l_1 a_2 \sin(\dunkelrot{\theta_2})\gruen{\theta_{1}'}\\
+C_{22} &=\frac{1}{2} \underbrace{\frac{\partial M_{22}}{\partial \dunkelrot{\theta_{2}}}}_{ = 0} \dunkelrot{\theta_{2}'}+ \underbrace{ \frac{\partial M_{22}}{\partial \gruen{\theta_{1}}}}_{ = 0} \gruen{\theta_{1}'}= 0
+\end{align*}
+$$
+
+Es gilt somit 
+
+$$
+\begin{align*}
+C(\textbf{q}, \dot{\textbf{q}}) \cdot \dot{\textbf{q}} =
+\begin{pmatrix}
+    -2m_2 l_1 a_2 \sin(\dunkelrot{\theta_2}) \dunkelrot{ \theta_{2}'} 
+    &
+    - m_2 l_1 a_2 \sin(\dunkelrot{\theta_2}) \dunkelrot{\theta_{2}'} 
+    \\
+    m_2 l_1 a_2 \sin(\dunkelrot{\theta_2})\gruen{\theta_{1}'}
+    &
+    0
+\end{pmatrix}
+\begin{pmatrix}
+    \gruen{\theta_{1}'} \\
+    \dunkelrot{\theta_{2}'} 
+\end{pmatrix}
 \end{align*}
 $$
 
 
+Für die potenzielle Energie $V$ gilt:
 
+$$
+\begin{align*}
+    V 
+    &= m_1 \cdot g \cdot y_1 + m_2 \cdot g \cdot y_2 
+    = m_1  g  a_1 \sin(\gruen{\theta_1}) 
+    + m_2  g \left( l_1 \sin(\gruen{\theta_1}) 
+    + a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) \right)
+\end{align*}
+$$
+
+Für die partiellen Ableitungen erhalten wir
+
+$$
+\begin{align*}
+G(\textbf{q})=\frac{\partial V}{\partial \textbf{q}}=
+\begin{pmatrix}\frac{\partial V}{\partial \gruen{\theta_1}} \\
+\frac{\partial V}{\partial \dunkelrot{\theta_2}}
+\end{pmatrix}
+=\begin{pmatrix}
+m_1  g  a_1 \cos(\gruen{\theta_1}) + m_2  g \left( l_1 \cos(\gruen{\theta_1}) + a_2 \cos(\gruen{\theta_1} +\dunkelrot{\theta_2}) \right) \\
+m_2  g \left( l_1 \cos(\gruen{\theta_1}) + a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) \right)
+\end{pmatrix}
+\end{align*}
+$$
