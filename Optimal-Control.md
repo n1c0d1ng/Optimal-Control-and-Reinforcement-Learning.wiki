@@ -59,13 +59,13 @@ Die Value-Function $V(x,t)$ beschreibt die minimalen Kosten von Zustand $x$ zum 
 > Angenommen, wir wechseln zum Zeitpunkt $t+h$ zu einer optimalen Steuerung, dann gilt für unser Zielfunktional 
 > 
 > $$
-> J(u) = \int_{t}^{t+h} L(s,x(s),u(s)) ds + \int_{t+h}^{t_f} L(s,x(s),u(s)) ds + \Phi(x(t_f)) = \int_{t}^{t+h} L(s,x(s),u(s)) ds + V(x(t+h),t+h)
+> J(u) = \int_{t}^{t+h} L[s] ds + \int_{t+h}^{t_f}  L[s] ds + \Phi(x(t_f)) = \int_{t}^{t+h}  L[s] ds + V(x(t+h),t+h)
 > $$
 > 
 > Da $V(x(t), t)$ die minimalen Kosten vom Zustand $x$ zur Zeit $t$ angibt, gilt:
 > 
 > $$
-> V(x(t),t)  \leq \int_{t}^{t+h} L(s,x(s),u(s)) ds + V(x(t+h),t+h) \Rightarrow 0 \leq \int_{t}^{t+h} L(s,x(s),u(s)) ds + V(x(t+h),t+h) - V(x(t),t) 
+> V(x(t),t)  \leq \int_{t}^{t+h}  L[s] ds + V(x(t+h),t+h) \Rightarrow 0 \leq \int_{t}^{t+h}  L[s] ds + V(x(t+h),t+h) - V(x(t),t) 
 > $$
 > 
 > Im Grenzübergang $h \to 0$ erhalten wir
