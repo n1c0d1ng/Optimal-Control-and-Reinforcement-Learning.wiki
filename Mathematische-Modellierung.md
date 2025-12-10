@@ -44,8 +44,7 @@ $$
 \end{align*}
 $$
 
-Wobei $\textbf{v}$ die Geschwindigkeit des Schwerpunkts, 
-$\boldsymbol{\omega}$ die Winkelgeschwindigkeit 
+Wobei $\textbf{v}$ die Geschwindigkeit des Schwerpunkts, $\boldsymbol{\omega}$ die Winkelgeschwindigkeit 
 und $I$ der Trägheitstensor bezüglich des Schwerpunkts ist.
 Für den Trägheitstensor gilt:
 
@@ -53,7 +52,7 @@ $$
 \begin{align}
     I = \int_V \rho(\textbf{r}) 
     [(\textbf{r} \cdot \textbf{r}) \textbf{1} 
-    - \textbf{r} \otimes \textbf{r}] \mathrm{d}V \label{eq:traegheitstensor}
+    - \textbf{r} \otimes \textbf{r}] \mathrm{d}V 
 \end{align}
 $$
 
@@ -466,77 +465,98 @@ $$
 \end{align*}
 $$
 
+***
+
 ### Coriolis Matrix
 
 Für die partiellen Ableitungen der kinetischen Energie 
 $T(\textbf{q}, \dot{\textbf{q}}) = \frac{1}{2} \dot{\textbf{q}}^T M(\textbf{q}) \dot{\textbf{q}}$ gilt:
 
-$$
-\begin{align*}
-    \frac{\partial T}{\partial \gruen{\theta_{1}}}
-    &= 
-    \frac{1}{2}  \frac{\partial M_{11}}{\partial \gruen{\theta_{1}}} 
-    \gruen{\theta_{1}'}^2 
-    + \frac{\partial M_{12}}{\partial \gruen{\theta_{1}}} \gruen{\theta_{1}'} 
-    \dunkelrot{\theta_{2}'} 
-    + \frac{1}{2} \frac{\partial M_{22}}{\partial \gruen{\theta_{1}}} 
-    \dunkelrot{\theta_{2}'}(t)^2
-    \\
-    \frac{\partial T}{\partial \dunkelrot{\theta_{2}}}
-    &= 
-    \frac{1}{2} \frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}} \gruen{\theta_{1}'}^2
-    + \frac{\partial M_{12}}{\partial \dunkelrot{\theta_{2}}} \gruen{\theta_{1}'} \dunkelrot{\theta_{2}'} 
-    + \frac{1}{2} \frac{\partial M_{22}}{\partial \dunkelrot{\theta_{2}}} \dunkelrot{\theta_{2}'}(t)^2
-    \\
-    \frac{\partial T}{\partial \gruen{\theta_{1}'}} 
-    &= M_{\gruen{1 1}} \gruen{\theta_{1}'} + M_{\gruen{1}\dunkelrot{2}}  \dunkelrot{\theta_{2}'}
-    \\
-    \frac{\partial T}{\partial \dunkelrot{\theta_{2}'}} 
-    &=
-    M_{\gruen{1}\dunkelrot{2}} \gruen{\theta_{1}'} + M_{\dunkelrot{22}} \dunkelrot{\theta_{2}'}
-\end{align*}
-$$
-
-Für die zeitlichen Ableitungen der Größen gilt 
-
+*  Für die $\partial_{q} T$ gilt:
 
 $$
-\begin{aligned}
-\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial \theta_{1}'} &= \frac{\mathrm{d}}{dt} M_{11}\,\theta_{1}' + M_{11}\,\theta_{1}'' + \frac{\mathrm{d}}{dt} M_{12}\,\theta_{2}' + M_{12} \cdot \theta_{2}'' \\
-&= \left[ \frac{\partial M_{11}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{11}}{\partial \theta_{2}} \theta_{2}' \right]\theta_{1}' + M_{11}\,\theta_{1}'' + \left[ \frac{\partial M_{12}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{12}}{\partial \theta_{2}} \theta_{2}' \right]\theta_{2}' + M_{12}\,\theta_{2}'' \\
-&= \frac{\partial M_{11}}{\partial \theta_{1}} (\theta_{1}')^2 + \frac{\partial M_{11}}{\partial \theta_{2}} \theta_{1}' \theta_{2}' + M_{11}\cdot \theta_{1}'' + \frac{\partial M_{12}}{\partial \theta_{1}} \theta_{1}' \theta_{2}' + \frac{\partial M_{12}}{\partial \theta_{2}} (\theta_{2}')^2 + M_{12}\,\theta_{2}'' \\
-&= \frac{\partial M_{11}}{\partial \theta_{1}} (\theta_{1}')^2 + {} \left[\frac{\partial M_{11}}{\partial \theta_2} + \frac{\partial M_{12}}{\partial \theta_{1}}\right] \cdot \theta_{1}' \theta_{2}' + \frac{\partial M_{12}}{\partial \theta_{2}} (\theta_{2}')^2 + M_{11}\cdot \theta_{1}'' + M_{12} \cdot \theta_{2}''
-\end{aligned}
+\frac{\partial T}{\partial \textbf{q}} = \begin{bmatrix} \frac{\partial T}{\partial {\color{green}\theta_{1}}} \\ 
+\frac{\partial T}{\partial {\color{red}\theta_{2}}} \end{bmatrix} 
+=  \begin{bmatrix} \frac{1}{2} \frac{\partial M_{11}}{\partial {\color{green}\theta_{1}}} ({\color{green}\theta_{1}}')^2 + \frac{\partial M_{12}}{\partial {\color{green}\theta_{1}}} {\color{green}\theta_{1}}' {\color{red}\theta_{2}}' + \frac{1}{2} \frac{\partial M_{22}}{\partial {\color{green}\theta_{1}}} (\theta_{2}')^2 \\
+ \frac{1}{2} \frac{\partial M_{11}}{\partial {\color{red}\theta_{2}}} (\theta_{1}')^2 + \frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}} {\color{green}\theta_{1}}' {\color{red}\theta_{2}}' + \frac{1}{2} \frac{\partial M_{22}}{\partial \theta_2} (\theta_{2}')^{2}
+\end{bmatrix}
 $$
 
-Weiter gilt 
+*  Für $\partial_{\dot{q}} T$ gilt:
 
 $$
-\begin{aligned}
-\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial \theta_{2}'} 
-&= \underbrace{\left[\frac{\partial M_{12}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{12}}{\partial \theta_{2}} \theta_{2}' \right]}_{\frac{\mathrm{d}}{dt} M_{12}} \cdot \theta_{1}' + M_{12} \theta_{1}'' + \underbrace{\left[\frac{\partial M_{22}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{22}}{\partial \theta_{2}} \theta_{2}' \right]}_{\frac{\mathrm{d}}{dt} M_{22}} \cdot \theta_{2}' + M_{22} \theta_{2}'' \\
-&= \frac{\partial M_{12}}{\partial \theta_{1}}  (\theta_{1}')^2 + \frac{\partial M_{12}}{\partial \theta_{2}} \theta_{1}' \theta_{2}' + M_{12} \theta_{1}'' + \frac{\partial M_{22}}{\partial \theta_{1}} \theta_{1}' \theta_{2}' + \frac{\partial M_{22}}{\partial \theta_{2}}  (\theta_{2}')^2 + M_{22} \theta_{2}''
-\end{aligned}
+\frac{\partial T}{\partial \dot{\textbf{q}}} = \begin{bmatrix} \frac{\partial T}{\partial {\color{green}\theta_{1}}'} \\ 
+\frac{\partial T}{\partial {\color{red}\theta_{2}}'}
+\end{bmatrix}
+=  \begin{bmatrix} M_{11} {\color{green}\theta_{1}}' + M_{12}  {\color{red}\theta_{2}}' \\
+M_{12} {\color{green}\theta_{1}}' + M_{22} {\color{red}\theta_{2}}'
+\end{bmatrix}
+$$
+
+
+Für die zeitliche Ableitung von $\partial_{\dot{q}} T$ erhalten wir
+
+*  nach $\theta_{1}'$
+
+$$
+\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial {\color{green}\theta_{1}}'} 
+= \underbrace{\left[\frac{\partial M_{11}}{\partial {\color{green}\theta_{1}}} {\color{green}\theta_{1}}' + \frac{\partial M_{11}}{\partial {\color{red}\theta_{2}}} {\color{red}\theta_{2}}' \right]}_{\frac{\mathrm{d}}{dt} M_{11}} \cdot {\color{green}\theta_{1}}' + M_{11} {\color{green}\theta_{1}}'' + \underbrace{\left[\frac{\partial M_{12}}{\partial {\color{green}\theta_{1}}} {\color{green}\theta_{1}}' + \frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}} {\color{red}\theta_{2}}' \right]}_{\frac{\mathrm{d}}{dt} M_{12}} \cdot {\color{red}\theta_{2}}' + M_{12} {\color{red}\theta_{2}}'' 
 $$
 
 $$
-\begin{align*}
-    \frac{\mathrm{d}}{\dt} \frac{\partial T}{\partial \gruen{\theta_{1}'}}  - \frac{\partial T}{\partial \gruen{\theta_{1}}}
-    &=
-    \left[ \frac{\partial M_{11}}{\partial \gruen{\theta_{1}}} - \frac{1}{2}  \frac{\partial M_{11}}{\partial \gruen{\theta_{1}}} \right] \gruen{\theta_{1}'}^2
-    + \left[ \frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}} + \frac{\partial M_{12}}{\partial \gruen{\theta_{1}}} -  \frac{\partial M_{12}}{\partial \gruen{\theta_{1}}} \right] \gruen{\theta_{1}'} \dunkelrot{ \theta_{2}'} 
-    + \left[\frac{\partial M_{12}}{\partial \dunkelrot{\theta_{2}}} - \frac{1}{2} \frac{\partial M_{22}}{\partial \gruen{\theta_{1}}} \right] \dunkelrot{\theta_{2}'}^2 \\
-    & \quad
-    +  M_{\gruen{1 1}} \gruen{\theta_{1}''} 
-    + M_{\gruen{1}\dunkelrot{2}} \dunkelrot{\theta_{2}''}
-\end{align*}
+\qquad = \frac{\partial M_{11}}{\partial {\color{green}\theta_{1}}} ({\color{green}\theta_{1}}')^2 + \left[\frac{\partial M_{11}}{\partial {\color{red}\theta_{2}}} + \frac{\partial M_{12}}{\partial {\color{green}\theta_{1}} }\right] \cdot {\color{green}\theta_{1}}' {\color{red}\theta_{2}}' + \frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}} ({\color{red}\theta_{2}}')^2 + M_{11} \cdot {\color{green}\theta_{1}}'' + M_{12} \cdot {\color{red}\theta_{2}}''
 $$
+
+
+*  nach $\theta_{2}'$
+
+$$
+\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial {\color{red}\theta_{2}}'} 
+= \underbrace{\left[\frac{\partial M_{12}}{\partial {\color{green}\theta_{1}}} \theta_{1}' + \frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}} {\color{red}\theta_{2}}' \right]}_{\frac{\mathrm{d}}{dt} M_{12}} \cdot \theta_{1}' + M_{12} {\color{green}\theta_{1}}'' + \underbrace{\left[\frac{\partial M_{22}}{\partial \theta_{1}} \theta_{1}' + \frac{\partial M_{22}}{\partial {\color{red}\theta_{2}}} {\color{red}\theta_{2}}' \right]}_{\frac{\mathrm{d}}{dt} M_{22}} \cdot {\color{red}\theta_{2}}' + M_{22} {\color{red}\theta_{2}}''
+$$
+
+$$
+\qquad = \frac{\partial M_{12}}{\partial {\color{green}\theta_{1}}}  (\theta_{1}')^2 + \left[\frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}} + \frac{\partial M_{22}}{\partial {\color{green}\theta_{1}} }\right] {\color{green}\theta_{1}}' {\color{red}\theta_{2}}' + \frac{\partial M_{22}}{\partial {\color{red}\theta_{2}}}  ({\color{red}\theta_{2}}')^2 + M_{12} {\color{green}\theta_{1}}'' + M_{22} {\color{red}\theta_{2}}''
+$$
+
+*  Zusammenfassend gilt 
+
+$$
+\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial {\color{green}\theta_{1}}'}  - \frac{\partial T}{\partial {\color{green}\theta_{1}}}
+= \left[ \frac{\partial M_{11}}{\partial {\color{green}\theta_{1}}} - \frac{1}{2}  \frac{\partial M_{11}}{\partial {\color{green}\theta_{1}}} \right] ({\color{green}\theta_{1}}')^2 + \left[ \frac{\partial M_{11}}{\partial {\color{red}\theta_{2}}} + \frac{\partial M_{12}}{\partial {\color{green}\theta_{1}}} -  \frac{\partial M_{12}}{\partial {\color{green}\theta_{1}}} \right] {\color{green}\theta_{1}}' {\color{red}\theta_{2}}' + \left[\frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}} - \frac{1}{2} \frac{\partial M_{22}}{\partial {\color{green}\theta_{1}}} \right] ({\color{red}\theta_{2}}')^2 +  M_{11} {\color{green}\theta_{1}}'' + M_{12} {\color{red}\theta_{2}}''
+$$
+
+
+
+Hier ist die rechnung
 
 $$
 \begin{align*}
-\frac{\mathrm{d}}{\dt} \frac{\partial T}{\partial \dunkelrot{\theta_{2}'}} - \frac{\partial T}{\partial \dunkelrot{\theta_{2}}}
-&= \left[ \frac{\partial M_{12}}{\partial \gruen{\theta_{1}}} - \frac{1}{2} \frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}} \right] \gruen{\theta_{1}'}^2 + \left[ \frac{\partial M_{12}}{\partial \dunkelrot{\theta_{2}}} + \frac{\partial M_{22}}{\partial \gruen{\theta_{1}}} - \frac{\partial M_{12}}{\partial \dunkelrot{\theta_{2}}} \right] \gruen{\theta_{1}'} \dunkelrot{\theta_{2}'} + \left[ \frac{\partial M_{22}}{\partial \dunkelrot{\theta_{2}}} - \frac{1}{2} \frac{\partial M_{22}}{\partial \dunkelrot{\theta_{2}}} \right]  \dunkelrot{\theta_{2}'}^2  + M_{\gruen{1}\dunkelrot{2}} \gruen{\theta_{1}''} + D_{\dunkelrot{22}} \dunkelrot{\theta_{2}''} \\
-&=\underbrace{\left[ \frac{\partial M_{12}}{\partial \gruen{\theta_{1}}} \gruen{\theta_{1}'} - \frac{1}{2} \frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}} \gruen{\theta_{1}'} \right]}_{C_{\dunkelrot{2}\gruen{1}}} \gruen{\theta_{1}'} + \underbrace{\left[ \frac{1}{2} \frac{\partial M_{22}}{\partial \dunkelrot{\theta_{2}}}  \dunkelrot{\theta_{2}'} + \frac{\partial M_{22}}{\partial \gruen{\theta_{1}}} \gruen{\theta_{1}'} \right]}_{C_{\dunkelrot{22}}} \dunkelrot{\theta_{2}'} + M_{\gruen{1}\dunkelrot{2}} \gruen{\theta_{1}''} + M_{\dunkelrot{22}} \dunkelrot{\theta_{2}''}
+\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial \theta_{2}'} - \frac{\partial T}{\partial \theta_{2}} &=
+\left[ 
+	\frac{\partial M_{12}}{\partial \theta_{1}} - \frac{1}{2} \frac{\partial M_{11}}{\partial \theta_{2}} 
+\right] 
+(\theta_{1}')^2 + 
+\left[ 
+	\frac{\partial M_{12}}{\partial \theta_{2}} + \frac{\partial M_{22}}{\partial \theta_{1}} - \frac{\partial M_{12}}{\partial \theta_{2}} 
+\right] \theta_{1}' \theta_{2}' + 
+\left[ 
+	\frac{\partial M_{22}}{\partial \theta_{2}} - \frac{1}{2} \frac{\partial M_{22}}{\partial \theta_{2}} 
+\right]  
+(\theta_{2}')^2  + M_{12} \theta_{1}'' + M_{22} \theta_{2}'' \\
+&=\underbrace{
+	\left[ 
+		\frac{\partial M_{12}}{\partial \theta_{1}} \theta_{1}' - \frac{1}{2} \frac{\partial M_{11}}{\partial \theta_{2}} \theta_{1}'
+	\right]
+	}_{
+	C_{21}} \theta_{1}' + 
+\underbrace{
+	\left[ 
+		\frac{1}{2} \frac{\partial M_{22}}{\partial \theta_{2}} \theta_{2}' + \frac{\partial M_{22}}{\partial \theta_{1}} \theta_{1}' 					\right]
+	}_{
+		C_{22}
+	} 
+\theta_{2}' + M_{12} \theta_{1}'' + M_{22} \theta_{2}''
 \end{align*}
 $$
 
