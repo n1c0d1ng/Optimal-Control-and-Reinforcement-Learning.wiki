@@ -1,14 +1,5 @@
-##  Inhaltsverzeichnis
 
-- [Hamilton-Jacobi-Bellmann Gleichung](#hamilton-jacobi-bellmann-gleichung)
-- [Minimumprinzip](#hamilton-jacobi-bellmann-gleichung)
-- [Linear-Quadratische-Probleme](#linear-quadratische-probleme)
-- [Gradientenverfahren](#hamilton-jacobi-bellmann-gleichung)
-
-
-***
-
-Seien $t_0<t_f$ feste Zeiten und 
+Wir definieren das klassische optimale Steuerungsproblem wie folgt: Seien $t_0<t_f$ feste Zeiten und 
 
 $$
 \begin{align*}
