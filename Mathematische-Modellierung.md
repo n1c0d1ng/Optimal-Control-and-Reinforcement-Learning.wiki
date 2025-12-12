@@ -25,35 +25,24 @@ Wobei $L = T - V = \frac{1}{2}m \dot{x}(t)^2 -mg x(t)$ gilt.
 Für generalisierte Koordinaten $\textbf{q} = \theta \in \mathbb{R}^n$
 
 $$
-\begin{align*}
-\frac{d}{dt} \left( \frac{\partial T}{\partial \dot{\textbf{q}}_{i}}  \right) 
-- \frac{\partial T}{\partial \textbf{q}_i}  
-+ \frac{\partial V}{\partial \textbf{q}_i} 
-= \tau_i \quad i=1, \cdots , n
-\end{align*}
+\frac{d}{dt} \left( \frac{\partial T}{\partial \dot{\textbf{q}}_{i}}  \right) - \frac{\partial T}{\partial \textbf{q}_i}  + \frac{\partial V}{\partial\textbf{q}_i} = \tau_i \quad i=1, \cdots , n
 $$
 
 
 Für die kinetische Energie eines starren Körpers gilt:
 
 $$
-\begin{align*}
     T 
-    &= \frac{1}{2} m \textbf{v}^T \textbf{v} 
+    = \frac{1}{2} m \textbf{v}^T \textbf{v} 
     + \frac{1}{2} \boldsymbol{\omega}^T I \boldsymbol{\omega}
-\end{align*}
 $$
 
-Wobei $\textbf{v}$ die Geschwindigkeit des Schwerpunkts, $\boldsymbol{\omega}$ die Winkelgeschwindigkeit 
+Wobei $\textbf{v}$ die Geschwindigkeit des Schwerpunkts, $\omega$ die Winkelgeschwindigkeit 
 und $I$ der Trägheitstensor bezüglich des Schwerpunkts ist.
-Für den Trägheitstensor gilt:
+*  Für den Trägheitstensor gilt:
 
 $$
-\begin{align}
-    I = \int_V \rho(\textbf{r}) 
-    [(\textbf{r} \cdot \textbf{r}) \textbf{1} 
-    - \textbf{r} \otimes \textbf{r}] \mathrm{d}V 
-\end{align}
+I = \int_V \rho(\textbf{r}) [(\textbf{r} \cdot \textbf{r}) \textbf{1} - \textbf{r} \otimes \textbf{r}] \mathrm{d}V 
 $$
 
 Für ein Mehrkörpersystem mit generalisierten 
@@ -61,39 +50,27 @@ Koordinaten $\textbf{q}$ lässt sich die Gesamtenergie in
 kompakter Form schreiben als:
 
 $$
-\begin{align*}
-T &= \frac{1}{2} \dot{\textbf{q}}^T M(\textbf{q}) \dot{\textbf{q}}
-\end{align*}
+T = \frac{1}{2} \dot{\textbf{q}}^T M(\textbf{q}) \dot{\textbf{q}}
 $$
 
 wobei $M(\textbf{q})$ die konfigurationsabhängige Massenmatrix ist, 
 die alle Massen und Trägheiten der einzelnen Glieder erfasst.
-Für die Geschwindigkeiten gilt mittels der Kettenregel:
+
+*  Für die Geschwindigkeiten gilt mittels der Kettenregel:
 
 $$
-\begin{align*}
     \textbf{v} = J_v(\textbf{q}) \dot{\textbf{q}} \quad \text{und} \quad
     \boldsymbol{\omega} = J_\omega(\textbf{q}) \dot{\textbf{q}}
     \quad
     J_v = \frac{\partial \textbf{r}}{\partial \textbf{q}} 
     \quad \text{und} \quad  
     J_\omega = \frac{\partial \boldsymbol{\omega}}{\partial \dot{\textbf{q}}}
-\end{align*}
 $$
 
-Einsetzen in die kinetische Energie liefert:
+*  Einsetzen in die kinetische Energie liefert:
 
 $$
-\begin{align*}
-    T 
-    &= \frac{1}{2} m (J_v \dot{\textbf{q}})^T (J_v \dot{\textbf{q}}) 
-    + \frac{1}{2} (J_\omega \dot{\textbf{q}})^T I (J_\omega \dot{\textbf{q}}) \\
-    &= \frac{1}{2} \dot{\textbf{q}}^T (m J_v^T J_v) \dot{\textbf{q}} 
-    + \frac{1}{2} \dot{\textbf{q}}^T (J_\omega^T I J_\omega) \dot{\textbf{q}} \\
-    &= \frac{1}{2} \dot{\textbf{q}}^T 
-    \underbrace{\left( m J_v^T J_v + J_\omega^T I J_\omega \right)}_{M(\textbf{q})} 
-    \dot{\textbf{q}}
-\end{align*}
+T = \frac{1}{2} m (J_v \dot{\textbf{q}})^T (J_v \dot{\textbf{q}}) + \frac{1}{2} (J_\omega \dot{\textbf{q}})^T I (J_\omega \dot{\textbf{q}}) = \frac{1}{2} \dot{\textbf{q}}^T (m J_v^T J_v) \dot{\textbf{q}} \frac{1}{2} \dot{\textbf{q}}^T (J_\omega^T I J_\omega) \dot{\textbf{q}} = \frac{1}{2} \dot{\textbf{q}}^T \underbrace{\left( m J_v^T J_v + J_\omega^T I J_\omega \right)}_{M(\textbf{q})} \dot{\textbf{q}}
 $$
 
 Die Gesamtenergie setzt sich zusammen aus der Summe der Energien aller $n$ Glieder:
@@ -108,11 +85,13 @@ $$
 
 ##  Two Link Revolute Manipulator
 
+Schematischer Aufbau unseres Roboters:
+
 <p align="center">
   <img src="https://github.com/user-attachments/assets/de56cbcf-7819-44b9-a028-ebb1bc0afab3" width="600" />
 </p>
 
-Für die Koordinaten der Schwerpunkte gilt:
+Für die Koordinaten der Schwerpunkte gilt: 
 
 $$
 \begin{align*}
@@ -123,8 +102,8 @@ $$
     \end{pmatrix}
     =
     \begin{pmatrix}
-        a_1 \cdot \cos(\gruen{\theta_1}) \\
-        a_1 \cdot \sin(\gruen{\theta_1}) \\
+        a_1 \cdot \cos({\color{green}\theta_{1}}) \\
+        a_1 \cdot \sin({\color{green}\theta_{1}}) \\
         0
     \end{pmatrix}
     \quad
@@ -135,14 +114,17 @@ $$
     \end{pmatrix}
     =
     \begin{pmatrix}
-        l_1 \cdot \cos(\gruen{\theta_1}) 
-        + a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
-        l_1 \cdot \sin(\gruen{\theta_1}) 
-        + a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
+        l_1 \cdot \cos({\color{green}\theta_{1}}) 
+        + a_2 \cos({\color{green}\theta_{1}} + {\color{red}\theta_{2}}) \\
+        l_1 \cdot \sin({\color{green}\theta_{1}}) 
+        + a_2 \sin({\color{green}\theta_{1}} + {\color{red}\theta_{2}}) \\
         0
     \end{pmatrix}
 \end{align*}
 $$
+
+
+***
 
 ### Formulierung der Massenmatrix
 
@@ -151,90 +133,84 @@ Für die Massenmatrix gilt hier:
 $$
 \begin{align*}
     M(\textbf{q}) 
-    = m_1 J_{v_{\gruen{1}}}^T J_{v_{\gruen{1}}} 
-    + J_{\omega_{\gruen{1}}}^T I_1 J_{\omega_{\gruen{1}}}  
-    + m_2 J_{v_{\dunkelrot{2}}}^T J_{v_{\dunkelrot{2}}} 
-    + J_{\omega_{\dunkelrot{2}}}^T I_2 J_{\omega_{\dunkelrot{2}}} 
+    = m_1 J_{v_{{\color{green}1}}}^T J_{v_{{\color{green}1}}} 
+    + J_{\omega_{{\color{green}1}}}^T I_1 J_{\omega_{{\color{green}1}}}  
+    + m_2 J_{v_{{\color{red}2}}}^T J_{v_{{\color{red}2}}} 
+    + J_{\omega_{{\color{red}2}}}^T I_2 J_{\omega_{{\color{red}2}}} 
 \end{align*}
 $$
 
-Hierbei bezeichnet $J$ die Jacobi-Matrix, $I_i$ das Trägheitstensor und $m_i$ die Masse des $i$-ten Links.
+Hierbei bezeichnet $J$ die Jacobi-Matrix, $I_i$ den Trägheitstensor und $m_i$ die Masse des $i$-ten Links.
 
 $$
-\begin{align*}
-    J_{v_1} &=
+J_{v_1} =
     \frac{\partial \textbf{r}_1}{\partial \textbf{q}}
     =
-    \frac{\partial (x_1,y_1,z_1)}{\partial (\gruen{\theta_1}, \dunkelrot{\theta_2})}
+    \frac{\partial (x_1,y_1,z_1)}{\partial ({\color{green}\theta_1}, {\color{red}\theta_2})}
     =
     \begin{pmatrix}
-        \frac{\partial x_1}{\partial \gruen{\theta_1}} 
-        & \frac{\partial x_1}{\partial \dunkelrot{\theta_2}} \\
-        \frac{\partial y_1}{\partial \gruen{\theta_1}} 
-        & \frac{\partial y_1}{\partial \dunkelrot{\theta_2}} \\
-        \frac{\partial z_1}{\partial \gruen{\theta_1}} 
-        & \frac{\partial z_1}{\partial \dunkelrot{\theta_2}} 
+        \frac{\partial x_1}{\partial {\color{green}\theta_1}} 
+        & \frac{\partial x_1}{\partial {\color{red}\theta_2}} \\
+        \frac{\partial y_1}{\partial {\color{green}\theta_1}} 
+        & \frac{\partial y_1}{\partial {\color{red}\theta_2}} \\
+        \frac{\partial z_1}{\partial {\color{green}\theta_1}} 
+        & \frac{\partial z_1}{\partial {\color{red}\theta_2}} 
     \end{pmatrix}
     =
     \begin{pmatrix}
-        -a_1 \sin(\gruen{\theta_1}) & 0 \\
-        a_1 \cos(\gruen{\theta_1}) & 0 \\
+        -a_1 \sin({\color{green}\theta_1}) & 0 \\
+        a_1 \cos({\color{green}\theta_1}) & 0 \\
         0 & 0
     \end{pmatrix}
-    \\
-    J_{v_2} &=
+$$
+
+$$
+J_{v_2} =
     \frac{\partial \textbf{r}_2}{\partial \textbf{q}}
     =
-    \frac{\partial (x_2,y_2,z_2)}{\partial (\gruen{\theta_1}, \dunkelrot{\theta_2})}
+    \frac{\partial (x_2,y_2,z_2)}{\partial (\gruen{\theta_1}, {\color{red}\theta_2})}
     =
     \begin{pmatrix}
-        \frac{\partial x_2}{\partial \gruen{\theta_1}} 
-        & \frac{\partial x_2}{\partial \dunkelrot{\theta_2}} \\
-        \frac{\partial y_2}{\partial \gruen{\theta_1}} 
-        & \frac{\partial y_2}{\partial \dunkelrot{\theta_2}} \\
-        \frac{\partial z_2}{\partial \gruen{\theta_1}}
-        & \frac{\partial z_2}{\partial \dunkelrot{\theta_2}}
+        \frac{\partial x_2}{\partial {\color{green}\theta_1}} 
+        & \frac{\partial x_2}{\partial {\color{red}\theta_2}} \\
+        \frac{\partial y_2}{\partial {\color{green}\theta_1}} 
+        & \frac{\partial y_2}{\partial {\color{red}\theta_2}} \\
+        \frac{\partial z_2}{\partial {\color{green}\theta_1}}
+        & \frac{\partial z_2}{\partial {\color{red}\theta_2}}
     \end{pmatrix} 
     =
     \begin{pmatrix}
-        -l_1 \sin(\gruen{\theta_1}) - a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
-        & -a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
-        l_1 \cos(\gruen{\theta_1}) + a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
-        & a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
+        -l_1 \sin({\color{green}\theta_1}) - a_2 \sin({\color{green}\theta_1} + {\color{red}\theta_2}) 
+        & -a_2 \sin({\color{green}\theta_1} + {\color{red}\theta_2}) \\
+        l_1 \cos({\color{green}\theta_1}) + a_2 \cos({\color{green}\theta_1} + {\color{red}\theta_2}) 
+        & a_2 \cos({\color{green}\theta_1} + {\color{red}\theta_2}) \\
         0 & 0
     \end{pmatrix}
-\end{align*}
 $$
+
 
 Für das Matrizenprodukt $J_{v_1}^T J_{v_1}$ gilt:
 
 $$
-\begin{align*}
     J_{v_1}^T J_{v_1} 
-    &=
-    \begin{pmatrix}
-        -a_1 \sin(\gruen{\theta_1}) & a_1 \cos(\gruen{\theta_1}) & 0 \\
+    = \begin{pmatrix}
+        -a_1 \sin({\color{green}\theta_1}) & a_1 \cos({\color{green}\theta_1}) & 0 \\
         0 & 0 & 0
     \end{pmatrix}
     \cdot
     \begin{pmatrix}
-        -a_1 \sin(\gruen{\theta_1}) & 0 \\
-        a_1 \cos(\gruen{\theta_1}) & 0 \\
+        -a_1 \sin({\color{green}\theta_1}) & 0 \\
+        a_1 \cos({\color{green}\theta_1}) & 0 \\
         0 & 0
     \end{pmatrix}
-    \\
-    &=
-    \begin{pmatrix}
-        a_1^2 \sin^2(\gruen{\theta_1}) + a_1^2 \cos^2(\gruen{\theta_1}) & 0 \\
+    = \begin{pmatrix}
+        a_1^2 \sin^2({\color{green}\theta_1}) + a_1^2 \cos^2({\color{green}\theta_1}) & 0 \\
         0 & 0
     \end{pmatrix}
-    \\
-    &=
-    \begin{pmatrix}
+= \begin{pmatrix}
         a_1^2 & 0 \\
         0 & 0
-    \end{pmatrix}
-\end{align*}
+\end{pmatrix}
 $$
 
 Für das Matrizenprodukt $J_{v_2}^T J_{v_2}$ gilt:
@@ -244,76 +220,91 @@ $$
     J_{v_2}^T J_{v_2} 
     &=
     \begin{pmatrix}
-        -l_1 \sin(\gruen{\theta_1}) - a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
-        & l_1 \cos(\gruen{\theta_1}) + a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
+        -l_1 \sin({\color{green}\theta_1}) - a_2 \sin({\color{green}\theta_1} + {\color{red}\theta_2}) 
+        & l_1 \cos({\color{green}\theta_1}) + a_2 \cos({\color{green}\theta_1} + {\color{red}\theta_2}) 
         & 0 \\
-        -a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
-        & a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2})
+        -a_2 \sin({\color{green}\theta_1} + {\color{red}\theta_2}) 
+        & a_2 \cos({\color{green}\theta_1} + {\color{red}\theta_2})
         & 0
     \end{pmatrix}
-    \\
-    &\quad \cdot
+    \cdot
     \begin{pmatrix}
-        -l_1 \sin(\gruen{\theta_1}) - a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
-        & -a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
-        l_1 \cos(\gruen{\theta_1}) + a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) 
-        & a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
+        -l_1 \sin({\color{green}\theta_1}) - a_2 \sin({\color{green}\theta_1} + {\color{red}\theta_2}) 
+        & -a_2 \sin({\color{green}\theta_1} + {\color{red}\theta_2}) \\
+        l_1 \cos({\color{green}\theta_1}) + a_2 \cos({\color{green}\theta_1} + {\color{red}\theta_2}) 
+        & a_2 \cos({\color{green}\theta_1} + {\color{red}\theta_2}) \\
         0 & 0
     \end{pmatrix}
     \\
     &=
     \begin{pmatrix}
-        (l_1^2 + a_2^2 + 2 l_1 a_2  \cos(\dunkelrot{\theta_{2}})) 
-        & (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) \\
-        (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) 
+        (l_1^2 + a_2^2 + 2 l_1 a_2  \cos({\color{red}\theta_2})) 
+        & (a_2^2 + l_1 a_2  \cos({\color{red}\theta_2})) \\
+        (a_2^2 + l_1 a_2  \cos(\{\color{red}\theta_2})) 
         & a_2^2
     \end{pmatrix}
 \end{align*}
 $$
 
-Für die Winkelgeschwindigkeiten setzen wir   
-$\bm{\omega}_1 = \begin{pmatrix}0 & 0 & \gruen{\theta_1'}\end{pmatrix}^T$ und 
-$\bm{\omega}_2 = \begin{pmatrix} 0 & 0 &\gruen{\theta_1'} + \dunkelrot{\theta_2'}\end{pmatrix}^T$.
+Für die Winkelgeschwindigkeiten setzen wir
 
 $$
+\omega_1 = \begin{pmatrix} 0 \\
+ 0  \\
+{\color{green}\theta_1}' 
+\end{pmatrix}
+\quad
+\omega_2 = 
+\begin{pmatrix} 0 \\
+ 0 \\
+{\color{green}\theta_1}' + {\color{red}\theta_2}' 
+\end{pmatrix}
+$$
+
+*  Für die Jacobimatrizen bzgl. der Winkelgeschwindigkeiten gilt:
+
+$$ 
 \begin{align*}
     J_{\omega_1} &=
-    \frac{\partial \bm{\omega}_1}{\partial \dot{\textbf{q}}}
+    \frac{\partial \omega_1}{\partial \dot{\textbf{q}}}
     =
-    \frac{\partial (\omega_1)}{\partial (\gruen{\theta_1}', \dunkelrot{\theta_2}')}
+    \frac{\partial (\omega_1)}{\partial ({\color{green}\theta_1}', {\color{red}\theta_2}')}
     =
     \begin{pmatrix}
         0 & 0 \\
         0 & 0 \\
-        \frac{\partial \omega_1}{\partial \gruen{\theta_1}'} 
-        & \frac{\partial \omega_1}{\partial \dunkelrot{\theta_2}'} 
+        \frac{\partial \omega_1}{\partial {\color{green}\theta_1}'} 
+        & \frac{\partial \omega_1}{\partial {\color{red}\theta_2}'} 
     \end{pmatrix}
     =
     \begin{pmatrix}
         0 & 0 \\
         0 & 0 \\
-        \gruen{1} & \dunkelrot{0}
+        {\color{green}1} & {\color{red}0}
     \end{pmatrix}
     \\
     J_{\omega_2} &=
-    \frac{\partial \bm{\omega}_2}{\partial \dot{\textbf{q}}}
+    \frac{\partial \omega_2}{\partial \dot{\textbf{q}}}
     =
-    \frac{\partial (\omega_2)}{\partial (\gruen{\theta_1}', \dunkelrot{\theta_2}')}
+    \frac{\partial (\omega_2)}{\partial ({\color{green}\theta_1}', {\color{red}\theta_2}')}
     =
     \begin{pmatrix}
         0 & 0 \\
         0 & 0 \\
-        \frac{\partial \omega_2}{\partial \gruen{\theta_1}'} 
-        & \frac{\partial \omega_2}{\partial \dunkelrot{\theta_2}'} 
+        \frac{\partial \omega_2}{\partial {\color{green}\theta_1}'} 
+        & \frac{\partial \omega_2}{\partial {\color{red}\theta_2}'} 
     \end{pmatrix}
     =
     \begin{pmatrix}
         0 & 0 \\
         0 & 0 \\
-        \gruen{1} & \dunkelrot{1}
+        {\color{green}1} & {\color{red}1}
     \end{pmatrix}
 \end{align*}
 $$
+
+
+***
 
 Für den Trägheitstensor $I_i$ gilt:
 
@@ -359,10 +350,10 @@ Für die Massenmatrix $M(\textbf{q})$ gilt somit:
 $$
 \begin{align*}
     M(\textbf{q}) 
-    &= m_1 J_{v_{\gruen{1}}}^T J_{v_{\gruen{1}}} 
-    + J_{\omega_{\gruen{1}}}^T I_1 J_{\omega_{\gruen{1}}}  
-    + m_2 J_{v_{\dunkelrot{2}}}^T J_{v_{\dunkelrot{2}}} 
-    + J_{\omega_{\dunkelrot{2}}}^T I_2 J_{\omega_{\dunkelrot{2}}}    
+    &= m_1 J_{ v_{1} }^T J_{ v_{1} } 
+    + J_{ \omega_{1} }^T I_1 J_{ \omega_{1} }  
+    + m_2 J_{ v_{2} }^T J_{ v_{2} } 
+    + J_{ \omega_{2} }^T I_2 J_{ \omega_{2} }    
     \\
     &=
     m_1 
@@ -373,8 +364,8 @@ $$
     +
     \underbrace{
         \begin{pmatrix}
-            0 & 0 & \gruen{1} \\
-            0 & 0 & \dunkelrot{0}
+            0 & 0 & {\color{green}1} \\
+            0 & 0 & {\color{red}0}
         \end{pmatrix}
         \cdot
         \begin{pmatrix}
@@ -392,23 +383,23 @@ $$
     \begin{pmatrix}
         0 & 0 \\
         0 & 0 \\
-        \gruen{1} & \dunkelrot{0}
+        {\color{green}1} & {\color{red}0}
     \end{pmatrix}
     \\
     &\quad +
     m_2
     \begin{pmatrix}
-        (l_1^2 + a_2^2 + 2 l_1 a_2  \cos(\dunkelrot{\theta_{2}})) 
-        & (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) \\
-        (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) 
+        (l_1^2 + a_2^2 + 2 l_1 a_2  \cos({\color{red}\theta_2})) 
+        & (a_2^2 + l_1 a_2  \cos( {\color{red}\theta_2} ) ) \\
+        (a_2^2 + l_1 a_2  \cos( {\color{red}\theta_2} ) ) 
         & a_2^2
     \end{pmatrix}
     \\
     &\quad +
     \underbrace{
         \begin{pmatrix}
-            0 & 0 & \gruen{1} \\
-            0 & 0 & \dunkelrot{1}
+            0 & 0 & {\color{green}1} \\
+            0 & 0 & {\color{red}1}
         \end{pmatrix}
         \cdot
         \begin{pmatrix}
@@ -426,14 +417,14 @@ $$
     \begin{pmatrix}
         0 & 0 \\
         0 & 0 \\
-        \gruen{1} & \dunkelrot{1}
+        {\color{green}1} & {\color{red}1}
     \end{pmatrix}
     \\
     &=
     \begin{pmatrix}
-        m_1 a_1^2 + I_{1,zz} + m_2 \cdot (l_1^2 + a_2^2 + 2 l_1 a_2  \cos(\dunkelrot{\theta_{2}})) + I_{2,zz}
-        & m_2 (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) +I_{2,zz}  \\
-        m_2 (a_2^2 + l_1 a_2  \cos(\dunkelrot{\theta_{2}})) + I_{2,zz}
+        m_1 a_1^2 + I_{1,zz} + m_2 \cdot \left[ l_1^2 + a_2^2 + 2 l_1 a_2  \cos({\color{red}\theta_2}) \right] + I_{2,zz}
+        & m_2 \left[ a_2^2 + l_1 a_2  \cos( {\color{red}\theta_2} ) \right] +I_{2,zz}  \\
+        m_2 \left[ a_2^2 + l_1 a_2  \cos( {\color{red}\theta_2} ) \right] + I_{2,zz}
         & m_2 a_2^2 +I_{2,zz} 
     \end{pmatrix}
 \end{align*}
@@ -469,10 +460,22 @@ $$
 
 ### Coriolis Matrix
 
-Für die partiellen Ableitungen der kinetischen Energie 
-$T(\textbf{q}, \dot{\textbf{q}}) = \frac{1}{2} \dot{\textbf{q}}^T M(\textbf{q}) \dot{\textbf{q}}$ gilt:
+Für die kinetischen Energie 
+$T(\textbf{q}, \dot{\textbf{q}}) = \frac{1}{2} \dot{\textbf{q}}^T M(\textbf{q}) \dot{\textbf{q}}$ gilt: $(M(q)^T = M(q))$
 
-*  Für die $\partial_{q} T$ gilt:
+$$
+\frac{1}{2} \dot{\textbf{q}}^T M(\textbf{q}) \dot{\textbf{q}} = \frac{1}{2} \begin{pmatrix} {\color{green}\theta_{1}}' & {\color{red}\theta_{2}}'
+\end{pmatrix} \cdot 
+\begin{bmatrix} M_{11} & M_{12} \\
+M_{21} & M_{22}
+\end{bmatrix} \cdot 
+\begin{pmatrix} {\color{green}\theta_{1}}' \\
+{\color{red}\theta_{2}}'
+\end{pmatrix}
+= \frac{1}{2} \cdot \left[ M_{11} ({\color{green}\theta_{1}}')^2 +  2 \cdot M_{12} {\color{green}\theta_{1}}' {\color{red}\theta_{2}}'  + M_{22} ({\color{red}\theta_{2}}')^2 \right]
+$$
+
+*  Für die partiellen Ableitung $\partial_{q} T$ gilt:
 
 $$
 \frac{\partial T}{\partial \textbf{q}} = \begin{bmatrix} \frac{\partial T}{\partial {\color{green}\theta_{1}}} \\ 
@@ -482,7 +485,7 @@ $$
 \end{bmatrix}
 $$
 
-*  Für $\partial_{\dot{q}} T$ gilt:
+*  Für die partiellen Ableitung $\partial_{\dot{q}} T$ gilt:
 
 $$
 \frac{\partial T}{\partial \dot{\textbf{q}}} = \begin{bmatrix} \frac{\partial T}{\partial {\color{green}\theta_{1}}'} \\ 
@@ -526,97 +529,113 @@ $$
 = \left[ \frac{\partial M_{11}}{\partial {\color{green}\theta_{1}}} - \frac{1}{2}  \frac{\partial M_{11}}{\partial {\color{green}\theta_{1}}} \right] ({\color{green}\theta_{1}}')^2 + \left[ \frac{\partial M_{11}}{\partial {\color{red}\theta_{2}}} + \frac{\partial M_{12}}{\partial {\color{green}\theta_{1}}} -  \frac{\partial M_{12}}{\partial {\color{green}\theta_{1}}} \right] {\color{green}\theta_{1}}' {\color{red}\theta_{2}}' + \left[\frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}} - \frac{1}{2} \frac{\partial M_{22}}{\partial {\color{green}\theta_{1}}} \right] ({\color{red}\theta_{2}}')^2 +  M_{11} {\color{green}\theta_{1}}'' + M_{12} {\color{red}\theta_{2}}''
 $$
 
-
-
-Hier ist die rechnung
-
 $$
-\begin{align*}
-\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial \theta_{2}'} - \frac{\partial T}{\partial \theta_{2}} &=
-\left[ 
-	\frac{\partial M_{12}}{\partial \theta_{1}} - \frac{1}{2} \frac{\partial M_{11}}{\partial \theta_{2}} 
-\right] 
-(\theta_{1}')^2 + 
-\left[ 
-	\frac{\partial M_{12}}{\partial \theta_{2}} + \frac{\partial M_{22}}{\partial \theta_{1}} - \frac{\partial M_{12}}{\partial \theta_{2}} 
-\right] \theta_{1}' \theta_{2}' + 
-\left[ 
-	\frac{\partial M_{22}}{\partial \theta_{2}} - \frac{1}{2} \frac{\partial M_{22}}{\partial \theta_{2}} 
-\right]  
-(\theta_{2}')^2  + M_{12} \theta_{1}'' + M_{22} \theta_{2}'' \\
-&=\underbrace{
+= \underbrace{
 	\left[ 
-		\frac{\partial M_{12}}{\partial \theta_{1}} \theta_{1}' - \frac{1}{2} \frac{\partial M_{11}}{\partial \theta_{2}} \theta_{1}'
+		\frac{1}{2} \frac{\partial M_{11}}{\partial {\color{green}\theta_{1}}} {\color{green}\theta_{1}}'+ \frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}} {\color{red}\theta_{2}}'
 	\right]
 	}_{
-	C_{21}} \theta_{1}' + 
+	C_{11}} {\color{green}\theta_{1}}' + \underbrace{
+	\left[ 
+		\frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}} {\color{red}\theta_{2}}' - \frac{1}{2} \frac{\partial M_{22}}{\partial {\color{green}\theta_{1}}} {\color{red}\theta_{2}}' \right]
+	}_{
+		C_{12}
+	} 
+{\color{red}\theta_{2}}' + M_{11} {\color{green}\theta_{1}}'' + M_{12} {\color{red}\theta_{2}}''
+$$
+
+
+
+*  Für die kinetische Energie gilt 
+
+$$
+\frac{\mathrm{d}}{dt} \frac{\partial T}{\partial {\color{red}\theta_{2}}'} - \frac{\partial T}{\partial {\color{red}\theta_{2}}} =
+\left[ 
+	\frac{\partial M_{12}}{\partial {\color{green}\theta_{1}}} - \frac{1}{2} \frac{\partial M_{11}}{\partial {\color{red}\theta_{2}}} 
+\right] 
+({\color{green}\theta_{1}}')^2 + 
+\left[ 
+	\frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}} + \frac{\partial M_{22}}{\partial {\color{green}\theta_{1}}} - \frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}} 
+\right] {\color{green}\theta_{1}}' {\color{red}\theta_{2}}' + 
+\left[ 
+	\frac{\partial M_{22}}{\partial {\color{red}\theta_{2}}} - \frac{1}{2} \frac{\partial M_{22}}{\partial {\color{red}\theta_{2}}} 
+\right]  
+({\color{red}\theta_{2}}')^2  + M_{12} {\color{green}\theta_{1}}'' + M_{22} {\color{red}\theta_{2}}'' 
+$$
+
+$$
+= \underbrace{
+	\left[ 
+		\frac{\partial M_{12}}{\partial {\color{green}\theta_{1}}} {\color{green}\theta_{1}}' - \frac{1}{2} \frac{\partial M_{11}}{\partial {\color{red}\theta_{2}}} {\color{green}\theta_{1}}'
+	\right]
+	}_{
+	C_{21}} {\color{green}\theta_{1}}' + 
 \underbrace{
 	\left[ 
-		\frac{1}{2} \frac{\partial M_{22}}{\partial \theta_{2}} \theta_{2}' + \frac{\partial M_{22}}{\partial \theta_{1}} \theta_{1}' 					\right]
+		\frac{1}{2} \frac{\partial M_{22}}{\partial {\color{red}\theta_{2}}} {\color{red}\theta_{2}}' + \frac{\partial M_{22}}{\partial {\color{green}\theta_{1}}} {\color{green}\theta_{1}}' \right]
 	}_{
 		C_{22}
 	} 
-\theta_{2}' + M_{12} \theta_{1}'' + M_{22} \theta_{2}''
-\end{align*}
+{\color{red}\theta_{2}}' + M_{12} {\color{green}\theta_{1}}'' + M_{22} {\color{red}\theta_{2}}''
 $$
 
-Für die Einträge der Matrix $C$ gilt
+*  Für die Einträge der Matrix $C$ gilt
 
 $$
-\begin{align*}
-C_{11} &= \frac{1}{2}  \underbrace{\frac{\partial M_{11}}{\partial \gruen{\theta_{1}}} }_{= 0} \gruen{\theta_{1}'} + \underbrace{\frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}}}_{ =  -2m_2 l_1 a_2 \sin(\dunkelrot{\theta_2})} \dunkelrot{ \theta_{2}'} = -2m_2 l_1 a_2 \sin(\dunkelrot{\theta_2}) \dunkelrot{ \theta_{2}'} \\
-C_{12} &=
-\underbrace{\frac{\partial M_{12}}{\partial \dunkelrot{\theta_{2}}}}_{= - m_2 l_1 a_2 \sin(\dunkelrot{\theta_2})} \dunkelrot{\theta_{2}'} - \frac{1}{2} \underbrace{\frac{\partial M_{22}}{\partial \gruen{\theta_{1}}}}_{ = 0} \dunkelrot{\theta_{2}'}=- m_2 l_1 a_2 \sin(\dunkelrot{\theta_2}) \dunkelrot{\theta_{2}'}\\
-C_{21} &= \underbrace{\frac{\partial M_{12}}{\partial \gruen{\theta_{1}}}}_{= 0} \gruen{\theta_{1}'} - \frac{1}{2} \underbrace{\frac{\partial M_{11}}{\partial \dunkelrot{\theta_{2}}}}_{= -2m_2 l_1 a_2 \sin(\dunkelrot{\theta_2}) } \gruen{\theta_{1}'}=m_2 l_1 a_2 \sin(\dunkelrot{\theta_2})\gruen{\theta_{1}'}\\
-C_{22} &=\frac{1}{2} \underbrace{\frac{\partial M_{22}}{\partial \dunkelrot{\theta_{2}}}}_{ = 0} \dunkelrot{\theta_{2}'}+ \underbrace{ \frac{\partial M_{22}}{\partial \gruen{\theta_{1}}}}_{ = 0} \gruen{\theta_{1}'}= 0
-\end{align*}
+C_{11} = \frac{1}{2}  \underbrace{\frac{\partial M_{11}}{\partial {\color{green}\theta_{1}}} }_{= 0} {\color{green}\theta_{1}}' + \underbrace{\frac{\partial M_{11}}{\partial {\color{red}\theta_{2}}}}_{ =  -2m_2 l_1 a_2 \sin({\color{red}\theta_{2}})} {\color{red}\theta_{2}}' = -2m_2 l_1 a_2 \sin({\color{red}\theta_{2}}) {\color{red}\theta_{2}}'
+$$
+
+$$
+C_{12} =
+\underbrace{\frac{\partial M_{12}}{\partial {\color{red}\theta_{2}}}}_{= - m_2 l_1 a_2 \sin({\color{red}\theta_{2}})} {\color{red}\theta_{2}}' - \frac{1}{2} \underbrace{\frac{\partial M_{22}}{\partial {\color{green}\theta_{1}}}}_{ = 0} {\color{red}\theta_{2}}' =- m_2 l_1 a_2 \sin({\color{red}\theta_{2}}) {\color{red}\theta_{2}}'
+$$
+
+$$
+C_{21} = \underbrace{\frac{\partial M_{12}}{\partial {\color{green}\theta_{1}}}}_{= 0} {\color{green}\theta_{1}}' - \frac{1}{2} \underbrace{\frac{\partial M_{11}}{\partial {\color{red}\theta_{2}}}}_{= -2m_2 l_1 a_2 \sin({\color{red}\theta_{2}}) } {\color{green}\theta_{1}}' = m_2 l_1 a_2 \sin({\color{red}\theta_{2}}){\color{green}\theta_{1}}'
+$$
+
+$$
+C_{22} =\frac{1}{2} \underbrace{\frac{\partial M_{22}}{\partial {\color{red}\theta_{2}}}}_{ = 0} {\color{red}\theta_{2}}' + \underbrace{ \frac{\partial M_{22}}{\partial {\color{green}\theta_{1}}}}_{ = 0} {\color{green}\theta_{1}}' = 0
 $$
 
 Es gilt somit 
 
 $$
-\begin{align*}
 C(\textbf{q}, \dot{\textbf{q}}) \cdot \dot{\textbf{q}} =
 \begin{pmatrix}
-    -2m_2 l_1 a_2 \sin(\dunkelrot{\theta_2}) \dunkelrot{ \theta_{2}'} 
+    -2m_2 l_1 a_2 \sin({\color{red}\theta_{2}}) {\color{red}\theta_{2}}' 
     &
-    - m_2 l_1 a_2 \sin(\dunkelrot{\theta_2}) \dunkelrot{\theta_{2}'} 
+    - m_2 l_1 a_2 \sin({\color{red}\theta_{2}}) {\color{red}\theta_{2}}' 
     \\
-    m_2 l_1 a_2 \sin(\dunkelrot{\theta_2})\gruen{\theta_{1}'}
+    m_2 l_1 a_2 \sin({\color{red}\theta_{2}}){\color{green}\theta_{1}}'
     &
     0
 \end{pmatrix}
 \begin{pmatrix}
-    \gruen{\theta_{1}'} \\
-    \dunkelrot{\theta_{2}'} 
+    {\color{green}\theta_{1}}' \\
+    {\color{red}\theta_{2}}' 
 \end{pmatrix}
-\end{align*}
 $$
 
+
+***
+### Gravitationsvektor
 
 Für die potenzielle Energie $V$ gilt:
 
 $$
-\begin{align*}
-    V 
-    &= m_1 \cdot g \cdot y_1 + m_2 \cdot g \cdot y_2 
-    = m_1  g  a_1 \sin(\gruen{\theta_1}) 
-    + m_2  g \left( l_1 \sin(\gruen{\theta_1}) 
-    + a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) \right)
-\end{align*}
+V 
+= m_1 \cdot g \cdot y_1 + m_2 \cdot g \cdot y_2 
+= m_1  g  a_1 \sin({\color{green}\theta_{1}}) + m_2  g \left( l_1 \sin({\color{green}\theta_{1}}) + a_2 \sin({\color{green}\theta_{1}} +{\color{red}\theta_{2}}) \right)
 $$
 
 Für die partiellen Ableitungen erhalten wir
 
 $$
-\begin{align*}
-G(\textbf{q})=\frac{\partial V}{\partial \textbf{q}}=
-\begin{pmatrix}\frac{\partial V}{\partial \gruen{\theta_1}} \\
-\frac{\partial V}{\partial \dunkelrot{\theta_2}}
-\end{pmatrix}
-=\begin{pmatrix}
-m_1  g  a_1 \cos(\gruen{\theta_1}) + m_2  g \left( l_1 \cos(\gruen{\theta_1}) + a_2 \cos(\gruen{\theta_1} +\dunkelrot{\theta_2}) \right) \\
-m_2  g \left( l_1 \cos(\gruen{\theta_1}) + a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) \right)
-\end{pmatrix}
-\end{align*}
+G(\textbf{q})=\frac{ \partial V}{\partial \textbf{q} } = \begin{bmatrix} \frac{\partial V}{\partial {\color{green}\theta_{1}}} \\
+\frac{\partial V}{\partial {\color{red}\theta_{2}} }
+\end{bmatrix}= 
+\begin{bmatrix} m_1  g  a_1 \cos({\color{green}\theta_{1}}) + m_2  g \left( l_1 \cos({\color{green}\theta_{1}}) + a_2 \cos({\color{green}\theta_{1}} + {\color{red}\theta_{2}} ) \right) \\
+m_2  g \left( l_1 \cos({\color{green}\theta_{1}}) + a_2 \cos({\color{green}\theta_{1}} + {\color{red}\theta_{2}}) \right)
+\end{bmatrix}
 $$
