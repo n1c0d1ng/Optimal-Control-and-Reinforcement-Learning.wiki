@@ -1,44 +1,41 @@
 ## Modellierung Roboterdynamiken
 
+Herleitung der Euler-Lagrange-Gleichung: 
+
+*  Aus Newtons 2nd Law erhalten wir: $\sum \text{Kräfte} = m \ddot{x}$
+
 $$
-\begin{align*}
-    \underbrace{f - mg}_{\textsf{Kräftebilanz}} 
-    = \underbrace{m \ddot{x}}_{\textsf{Newtons 2nd Law}} 
-    &= \frac{\mathrm{d}}{\dt} \left[m \rot{\dot{x}} \right] \\
-    f - \frac{\mathrm{\partial}}{\partial x} 
-    \underbrace{
-        \left[ mg x(t) \right]
-        }_{\textsf{Potenzielle Energie }V} 
-    &= \frac{\mathrm{d}}{\dt} \rot{\frac{\partial}{\partial \dot{x}}} 
-    \underbrace{
-        \left[m \rot{ \frac{1}{2} \dot{x}(t)^2} \right]
-        }_{\textsf{kinetische Energie } T} \\
-    f \dunkelgelb{- \frac{\partial V}{\partial x}} 
-    = \frac{\mathrm{d}}{\dt} \rot{\frac{\partial T}{\partial \dot{x}}}
-    &\Rightarrow
-    f = \frac{\mathrm{d}}{\dt} \rot{\frac{\partial L}{\partial \dot{x}}} 
-    - \dunkelgelb{\frac{\partial L}{\partial x}} 
-\end{align*}
+f - mg = m \ddot{x} = \frac{\mathrm{d}}{dt} \left[m {\color{red}\dot{x}} \right]
 $$
 
-Wobei $L = T - V = \frac{1}{2}m \dot{x}(t)^2 -mg x(t)$ gilt.
-Für generalisierte Koordinaten $\textbf{q} = \theta \in \mathbb{R}^n$
+*  Für die Potenzielle Energie $V = mgh$ und die Kinetische Energie $T = \frac{1}{2} m \dot{x}(t)^2$
+
+$$
+f - \frac{\mathrm{\partial}}{\partial x} \left[ mg x(t) \right] = \frac{\mathrm{d}}{dt} {\color{red} \frac{\partial}{\partial \dot{x}} } 
+\left[m {\color{red} \frac{1}{2} \dot{x}(t)^2 } \right]
+\Rightarrow 
+f {\color{yellow} - \frac{\partial V}{\partial x}} = \frac{\mathrm{d}}{dt} {\color{red} \frac{\partial T}{\partial \dot{x}}}
+\Rightarrow f = \frac{\mathrm{d}}{dt} {\color{red} \frac{\partial L}{\partial \dot{x}} } - {\color{yellow} \frac{\partial L}{\partial x} }
+$$
+
+* Mit der Lagrangefunktion: $L = T - V = \frac{1}{2}m \dot{x}(t)^2 -mg x(t)$ und generalisierte Koordinaten $\textbf{q} = \theta \in \mathbb{R}^n$
 
 $$
 \frac{d}{dt} \left( \frac{\partial T}{\partial \dot{\textbf{q}}_{i}}  \right) - \frac{\partial T}{\partial \textbf{q}_i}  + \frac{\partial V}{\partial\textbf{q}_i} = \tau_i \quad i=1, \cdots , n
 $$
 
 
-Für die kinetische Energie eines starren Körpers gilt:
+***
+
+* Für die kinetische Energie eines starren Körpers gilt:
 
 $$
-    T 
-    = \frac{1}{2} m \textbf{v}^T \textbf{v} 
-    + \frac{1}{2} \boldsymbol{\omega}^T I \boldsymbol{\omega}
+T = \frac{1}{2} m \textbf{v}^T \textbf{v} + \frac{1}{2} \boldsymbol{\omega}^T I \boldsymbol{\omega}
 $$
 
 Wobei $\textbf{v}$ die Geschwindigkeit des Schwerpunkts, $\omega$ die Winkelgeschwindigkeit 
 und $I$ der Trägheitstensor bezüglich des Schwerpunkts ist.
+
 *  Für den Trägheitstensor gilt:
 
 $$
