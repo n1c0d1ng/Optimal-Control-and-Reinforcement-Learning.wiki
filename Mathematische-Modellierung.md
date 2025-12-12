@@ -8,7 +8,7 @@ $$
 f - mg = m \ddot{x} = \frac{\mathrm{d}}{dt} \left[m {\color{red}\dot{x}} \right]
 $$
 
-*  Für die Potenzielle Energie $V = mgh$ und die Kinetische Energie $T = \frac{1}{2} m \dot{x}(t)^2$
+*  Für die Potenzielle Energie $V = mgh$ und die Kinetische Energie $T = \frac{1}{2} m \dot{x}(t)^2$ mit $L = T - V = \frac{1}{2}m \dot{x}(t)^2 -mg x(t)$
 
 $$
 f - \frac{\mathrm{\partial}}{\partial x} \left[ mg x(t) \right] = \frac{\mathrm{d}}{dt} {\color{red} \frac{\partial}{\partial \dot{x}} } 
@@ -18,7 +18,7 @@ f {\color{yellow} - \frac{\partial V}{\partial x}} = \frac{\mathrm{d}}{dt} {\col
 \Rightarrow f = \frac{\mathrm{d}}{dt} {\color{red} \frac{\partial L}{\partial \dot{x}} } - {\color{yellow} \frac{\partial L}{\partial x} }
 $$
 
-* Mit der Lagrangefunktion: $L = T - V = \frac{1}{2}m \dot{x}(t)^2 -mg x(t)$ und generalisierte Koordinaten $\textbf{q} = \theta \in \mathbb{R}^n$
+* Für generalisierte Koordinaten $\textbf{q} = \theta \in \mathbb{R}^n$ und $L = T - V$ erhalten wir dann die Form:
 
 $$
 \frac{d}{dt} \left( \frac{\partial T}{\partial \dot{\textbf{q}}_{i}}  \right) - \frac{\partial T}{\partial \textbf{q}_i}  + \frac{\partial V}{\partial\textbf{q}_i} = \tau_i \quad i=1, \cdots , n
