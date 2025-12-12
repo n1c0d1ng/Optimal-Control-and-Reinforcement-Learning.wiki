@@ -1,4 +1,4 @@
-## Modellierung Roboterdynamiken
+## Roboterdynamik
 
 Herleitung der Euler-Lagrange-Gleichung: 
 
