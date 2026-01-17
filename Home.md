@@ -3,24 +3,25 @@
 
 ### Roboterdynamik
 
-We use the principle of least action \cite{siciliano2010} with $L= T-V$ 
-where $T$ is the kinetic energy and $V$ is the potential energy to get the Euler-Lagrange equations:
+Nach dem Prinzip der kleinsten Wirkung \cite{siciliano2010} mit $L= T-V$,
+wobei $T$ die kinetische Energie und $V$ die potenzielle Energie ist,  erhält man die Euler-Lagrange Gleichungen:
 
 $$
 \begin{align*}
-  \delta  \int L(t,\bm{q},\dot{\bm{q}}) \dt = 0 \Rightarrow  \frac{d}{dt} \frac{\partial T}{\partial \dot{\bm{q}}} - \frac{\partial T}{\partial \bm{q}} + \frac{\partial V}{\partial \bm{q}}  = 0
+  \delta  \int L(t,q,\dot{q}) dt = 0 \Rightarrow  \frac{d}{dt} \frac{\partial T}{\partial \dot{q}} - \frac{\partial T}{\partial q} + \frac{\partial V}{\partial q}  = 0
 \end{align*}
 $$
 
-For a rigid body system, we can express the kinetic energy $T$ as: \cite{spong2004}
+Für ein Starkörpersystem (rigid body system) können wir die kinetische Energie $T$ wie folgt ausdrücken: \cite{spong2004}
 
 $$
 \begin{align*}
-    T = \frac{1}{2} \dot{\bm{q}}^T M(\bm{q}) \dot{\bm{q}} \text{with } M(\bm{q}) &\text{: Inertia matrix}
+    T = \frac{1}{2} \dot{q}^T M(q) \dot{q} \quad \text{ with } M(q) \text{: Inertia matrix}
 \end{align*}
 $$
 
-We can compute the Inertia matrix $M(\bm{q})$ using the kinetic energy $T$ of the system:
+Die Massenträgheitsmatrix (Inertia Matrix) $M(\textbf{q})$ lässt sich berechnen mittels der 
+kinetischen Energie $T$ des Systems:
 
 $$
 \begin{align*}
@@ -34,13 +35,13 @@ $$
 \end{align*}
 $$
 
-where $m_i$ is the mass of link $i$, $I_i$ is the inertia tensor of link $i$,
-$J_{v_i}$ is the linear velocity Jacobian of link $i$, 
-and $J_{\omega_i}$ is the angular velocity Jacobian of link $i$.
+wobei $m_i$ die MAsse von link $i$ ist, $I_i$ ist der Trägheitstensor (inertia tensor) von link $i$,
+$J_{v_i}$ ist die Geschwindigkeitsmatrix (linear velocity Jacobian) von link $i$, 
+and $J_{\omega_i}$ ist die Winkelgeschwindigkeitsmatrix (angular velocity Jacobian) von link $i$.
 
 ### Two Link Revolute Manipulator
 
-We use the generalized coordinates $\bm{q} = \begin{bmatrix} \gruen{\theta_1}, \rot{\theta_2} \end{bmatrix}$ for the two-link revolute manipulator.
+In generalisierten Koordinaten ($q_1 = \theta_1$, $q_2 = \theta_2$) für den Two-Link Revolute Manipulator:
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/de56cbcf-7819-44b9-a028-ebb1bc0afab3" width="400" />
@@ -48,87 +49,83 @@ We use the generalized coordinates $\bm{q} = \begin{bmatrix} \gruen{\theta_1}, \
 
 $$
 \begin{align*}
-    \bm{r}_1
+    r_1
     =
     \begin{pmatrix}
-        a_1 \cdot \cos(\gruen{\theta_1}) \\
-        a_1 \cdot \sin(\gruen{\theta_1}) \\
+        a_1 \cdot \cos({\color{green}\theta_1}) \\ 
+        a_1 \cdot \sin({\color{green}\theta_1}) \\
         0
     \end{pmatrix}
     \;
-    \bm{r}_2
-    =
+    r_2
+    = 
     \begin{pmatrix}
-        l_1 \cdot \cos(\gruen{\theta_1}) 
-        + a_2 \cos(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
-        l_1 \cdot \sin(\gruen{\theta_1}) 
-        + a_2 \sin(\gruen{\theta_1} + \dunkelrot{\theta_2}) \\
+        l_1 \cdot \cos({\color{green}\theta_1}) 
+        + a_2 \cos({\color{green}\theta_1} + {\color{red}\theta_2}) \\
+        l_1 \cdot \sin({\color{green}\theta_1}) 
+        + a_2 \sin({\color{green}\theta_1} + {\color{red}\theta_2}) \\
         0
     \end{pmatrix}
 \end{align*}
 $$
 
-we can derive the Jacobians $J_{v_i}$ and $J_{\omega_i}$ and thus the inertia matrix $M(\bm{q})$.
-Plugging $M(\bm{q})$ into the Euler-Lagrange equations,
-we have the following equations of motion for a robotic manipulator:
-%
-\begin{align*}
-    M(\bm{q}) \ddot{\bm{q}} &+ C(\bm{q}, \dot{\bm{q}}) \dot{\bm{q}} + G(\bm{q}) = \bm{\tau} \\
-    C(\bm{q}, \dot{\bm{q}}) &\text{: Coriolis and centrifugal matrix} \\
-    G(\bm{q}) &\text{: Gravity vector} \\
-    \bm{u} &\text{: Joint torques}
-\end{align*}
+lassen sich die Jacobi-Matrizen $J_{v_i}$ und $J_{\omega_i}$ berechnen und damit 
+die Massenträgheitsmatrix $M(q)$. Einsetzen dieser Matrix in die Euler-Lagrange-Gleichung
+erhalten wir folgende Bewegungsgleichung für den Roboter:
+
+$$
+M(q) \ddot{q} + C(q, \dot{q}) \dot{q} + G(q) = u 
+$$
+
+wobei $C$ die Coriolismatrix, $G$ der Gravitationsvektor und $u$ die äußere Kraft der Motoren an den Links bezeichnet. 
+
 
 ##  [[Optimal Control]]
 
-Our formulation of an optimal control problem is based on the procedure outlined in \cite{gerdts2012}.
-Let $[t_0,t_f]$ be a fixed time interval,
+Wir formulieren das standard Problem der optimalen Steuerung wie folgt:
+Sei $[t_0,t_f]$ ein festes Zeitintervall und
 
 $$
     \begin{align*}
-        \Phi &: \mathbb{R}^{n_{\bm{x}}} \to \mathbb{R}, \\
-        L &: [t_0,t_f] \times \mathbb{R}^{n_{\bm{x}}}  \to \mathbb{R},  \\
-        f &: [t_0,t_f] \times \mathbb{R}^{n_{\bm{x}}} \times \mathbb{R}^{n_{\bm{u}}} 
-        \to \mathbb{R}^{n_{\bm{x}}}
+        \Phi &: \mathbb{R}^{n_{x}} \to \mathbb{R}, \\
+        L &: [t_0,t_f] \times \mathbb{R}^{n_{x}}  \to \mathbb{R},  \\
+        f &: [t_0,t_f] \times \mathbb{R}^{n_{x}} \times \mathbb{R}^{n_{u}} 
+        \to \mathbb{R}^{n_{x}}
     \end{align*}
 $$
 
-sufficient smooth functions and $\mathcal{U} \subset \mathbb{R}^{n_{\bm{u}}}$ a closed convex non-empty set. 
+hinreichend glatt und $\mathcal{U} \subset \mathbb{R}^{n_{u}}$ eine abgeschlossene, konvexe, nicht leere Menge.
 
 $$
-\min_{u} \int_{t_0}^{t_f} L(t,x(t),u(t)) \dt + \Phi(x(t_f))
+\min_{u} \int_{t_0}^{t_f} L(t,x(t),u(t)) dt + \Phi(x(t_f))
 $$
 
-with respect to $\bm{x} \in W_{1,\infty}^{n_{\bm{x}}}([t_0,t_f]), \bm{u} \in L_{\infty}^{n_{\bm{u}}}([t_0,t_f])$ and subject to
+unter $x \in W_{1,\infty}^{n_{x}}([t_0,t_f]),u \in L_{\infty}^{n_{u}}([t_0,t_f])$ und der Dynamik
 
 $$
-\dot{\bm{x}}(t) = f(t,\bm{x}(t),\bm{u}(t)), \; \bm{x}(t_0) = \bm{x}_0, \; \bm{u}(t) \in \mathcal{U} 
+\dot{x}(t) = f(t,x(t),u(t)), \; x(t_0) = x_0, \; u(t) \in \mathcal{U} 
 $$
 
-The necessary conditions for optimality are given by minimimum principle:
+Die notwendigen Optimalitätsbedingungen (Minimumprinzip): $H[t]:= L+p \cdot f$
 
 $$
 \begin{align*}
-    \dot{\bm{p}} = -H_{\bm{x}} \; \bm{p}(t_f) = \Phi_{\bm{x}}(\bm{x}(t_f)) \\
-    H(t,\bm{x},\bm{u},\bm{p}) = L(t,\bm{x},\bm{u}) + \bm{p}^T f(t,\bm{x},\bm{u}) \\
-    \bm{u} = \argmin_{\bm{u} \in \mathcal{U}} H(t,\bm{x},\bm{u},\bm{p})
+\dot{p} &= -H_{x} \quad p(t_f) = \Phi_{x}(x(t_f)) \\
+\dot{x} &= H_p = f \quad x(t_0) = x_0 \\
+u &= \text{argmin}_{u \in \mathcal{U}} H(t,x,u,p)
 \end{align*}
 $$
 
 ### Linearisation Method
-Let 
-$\textbf{x} = 
-\begin{bmatrix}
-    \textbf{q} \\
-    \dot{\textbf{q}}
-\end{bmatrix}$ we use the state space 
-representation of the manipulator dynamics (compare \cite{ICIIECS2017}).
+
+Sei 
 
 $$
 \begin{align*}
         \underbrace{
             \begin{bmatrix}
-                \dot{\textbf{q}} \\ \ddot{\textbf{q}}
+                \dot{\textbf{q}} \\ 
+\ddot{\textbf{q}}
             \end{bmatrix}
     }_{
         \dot{\textbf{x}}
@@ -136,108 +133,95 @@ $$
     =
         \underbrace{
         \begin{bmatrix}
-            \dot{\textbf{q}} \\
-            M^{-1}(\textbf{q}) 
+            \dot{q} \\
+            M^{-1}(q) 
             \left[ 
-                \bm{u} - C(\textbf{q}, \dot{\textbf{q}}) \dot{\textbf{q}} - G(\textbf{q}) 
+                u - C(q, \dot{q}) \dot{q} - G(q) 
                 \right]
         \end{bmatrix}
     }_{
-        f(\textbf{x}, \bm{u})
+        f(x,u)
     }
 \end{align*}
 $$
 
-We linearize the system around an operating point:
+Wir linearisieren das System um einen Arbeitspunkt $(x^{ *},u^{ *})$:
+
+$$
+\dot{x} = f(x,u) \approx \underbrace{f(x^{ *},u^{ *})}_{= 0} + \underbrace{\frac{\partial f}{\partial x}(x^{ *},u^{ *})}_{A(x^{ *},u^{ *})} \underbrace{(x-x^{ *})}_{= \bar{x}} + \underbrace{\frac{\partial f}{\partial u}(x^{ *},u^{ *})}_{B(x^{ *},u^{ *})} \underbrace{(u-u^{ *})}_{= \bar{u}} = A(x^{ *},u^{ *}) \bar{x} + B(x^{ *},u^{ *}) \bar{u}
+$$
+
+
+Wir erhalten das lineare System:
 
 $$
 \begin{align*}
-    \dot{\bm{x}} 
-    &= f(\bm{x},\bm{u}) \\
-    &\approx \underbrace{f(\bm{x}^*,\bm{u}^*)}_{= 0} + 
-    \underbrace{\frac{\partial f}{\partial x}(\bm{x}^*,\bm{u}^*)}_{A(\bm{x}^*,\bm{u}^*)}(\bm{x}-\bm{x}^*) 
-    + \underbrace{\frac{\partial f}{\partial u}(\bm{x}^*,\bm{u}^*)}_{B(\bm{x}^*,\bm{u}^*)}(\bm{u}-\bm{u}^*) 
-    \\
-    &= A(\bm{x}^*,\bm{u}^*) \bar{\bm{x}} + B(\bm{x}^*,\bm{u}^*) \bar{\bm{u}}
-\end{align*}
-$$
-
-We get the equivalent linear system:
-
-$$
-\begin{align*}
-    \bar{\bm{x}}(t) = A \bar{\bm{x}}(t) + B \bar{\bm{u}}(t) 
+    \bar{x}(t) = A \bar{x}(t) + B \bar{u}(t) 
     \; 
-    \bar{\bm{x}} = \bm{0} \Leftrightarrow \bm{x} = \bm{x}^* 
+    \bar{x} = 0 \Leftrightarrow x = x^* 
 \end{align*}
 $$
 
-By assuming $f(\bm{x}^*,\bm{u}^*) = \bm{0}$ we get $\ddot{\bm{q}^*} = \dot{\bm{q}^*} = \bm{0}$. Thus we have the following derivates for our specific two link manipulator:
+
+Unter der Annahme $f(x^{ *},u^{ *}) = 0$ erhalten wir $\ddot{q}^{ *} = \dot{q}^{ *} = 0$. 
+Somit erhalten wir die konkreten Ableitungen für unseren Roboter:
 
 $$
-\begin{align*}
-    A &=
-        \begin{bmatrix}
-        \bm{0} & I \\
-        M^{-1}(\bm{q}^*) 
-        \left[
-            -\frac{\partial G}{\partial \bm{q}}(\bm{q}^*) 
-        \right]
-        & 
-        \bm{0}
-    \end{bmatrix}   
-    \;
-    B =
-        \begin{bmatrix}
-            \bm{0} \\
-            M^{-1}(\bm{q}^*)
-        \end{bmatrix}
-\end{align*}
+A =
+\begin{bmatrix}
+0 & 1 \\
+M^{-1}(q^{ *}) 
+\left[-\frac{\partial G}{\partial q}(q^{ *}) \right] & 0
+\end{bmatrix}
+\quad
+B =
+\begin{bmatrix}
+0 \\
+M^{-1}(q^{ *})
+\end{bmatrix}
 $$
+
 
 ### Solving using LQR
 
-We can solve the nonlinar optimal control problem
+Wir können das nichtlineare Problem:
 
 $$
-\begin{align*}
-    \min_u & \int_0^\infty 
-            (\bm{q} - \bm{q}_f)^T Q (\bm{q} - \bm{q}_f) 
-            + (\bm{u} - \bm{u}_f)^T R (\bm{u} - \bm{u}_f) \dt \\
-            	\textsf{s.t. } & M(\bm{q}) \ddot{\bm{q}} 
-                + C(\bm{q},\dot{\bm{q}}) \dot{\bm{q}} 
-                + G(\bm{q}) = \bm{u};
-                \quad
-                \bm{u}_f - G(\bm{q}_f) = \bm{0} 
-\end{align*}
+\min_u \int_0^\infty (q - q_f)^T Q (q - q_f) + (u - u_f)^T R (u- u_f) dt
 $$
 
-by solving the linearized problem using LQR:
+unter der Nebenbedingung 
 
 $$
-\begin{align*}
-    \min_{\bar{\bm{u}}} & \int_0^\infty 
-            \bar{\bm{x}}^T Q \bar{\bm{x}} + \bar{\bm{u}}^T R \bar{\bm{u}} \dt 
-            \quad\dot{\bar{\bm{x}}} = A \bar{\bm{x}} + B \bar{\bm{u}};
-\end{align*}
+M(q) \ddot{q} + C(q,\dot{q}) \dot{q} + G(q) = u \quad u_f - G(q_f) = 0
 $$
 
-with $\bar{\bm{x}} = \bm{x} - \bm{x}_f$ and $\bar{\bm{u}} = \bm{u} - \bm{u}_f$. The solution $K$ of the Riccati equation:
+mittels des linearisierten Problems lösen:
 
 $$
-\begin{align*}
-    Q - K B R^{-1} B^T K + KA + A^T K = 0 
-\end{align*} 
+\min_{\bar{u}} \int_0^\infty \bar{x}^T Q \bar{x} + \bar{u}^T R \bar{u} dt \quad \frac{d}{dt} \bar{x}(t) = A \bar{x} + B \bar{u}
 $$
 
-gives us the optimal feedback law: 
+wobei $\bar{x} = x - x_f$ und $\bar{u} = u - u_f$ gilt. Die Lösung $K$ der Riccati-Gleichung
+with  and . The solution $K$ of the Riccati equation:
 
 $$
-\begin{align*}
-    \bm{u}_i &= G(\bm{q}_f) - R^{-1} B^T K (\bm{x}_i - \bm{x}_f) \\
-    \bm{x}_{i+1} &= \bm{x}_i + h \cdot f(\bm{x}_i, \bm{u}_i)  
-\end{align*}
+Q - K B R^{-1} B^T K + KA + A^T K = 0 
 $$
+
+liefert die optimale Feedback-Steuerung:
+
+$$
+\begin{bmatrix}
+u_{i} \\
+x_{i+1} 
+\end{bmatrix}
+=\begin{bmatrix}
+G(q_f) - R^{-1} B^T K (x_i - x_f) \\
+x_i + h \cdot f(x_i, u_i) 
+\end{bmatrix}
+$$
+
 
 ### Gradient Methods
 
