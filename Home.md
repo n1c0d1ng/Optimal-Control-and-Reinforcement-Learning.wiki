@@ -225,55 +225,52 @@ $$
 
 ### Gradient Methods
 
-We can also solve the optimal control problem 
+Wir können das ursprüngliche nichtlineare Steuerungsproblem lösen:
 
 $$
-\begin{align*}
-    \min_{\bm{u}} &\int_{t_0}^{t_f} (\bm{u} - \bm{u}_f)^T \cdot R \cdot (\bm{u} - \bm{u}_f) \dt + \Phi(\bm{x}(t_f)) \\
-    \Phi(\bm{x}(t_f)) &= (\bm{q}(t_f) - \bm{q}_f)^T \cdot Q \cdot (\bm{q}(t_f) - \bm{q}_f) \\
-    \dot{\bm{x}} = f(\bm{x},\bm{u}) 
-    &=  
-    \begin{bmatrix}
-        \dot{\bm{q}} \\
-        M^{-1}(\bm{q}) \cdot ( - C(\bm{q},\dot{\bm{q}}) \cdot \dot{\bm{q}} - G(\bm{q}) + \bm{u} )
-    \end{bmatrix}
-\end{align*}
+\min_{u} J(u) = \min_{u} \int_{t_0}^{t_f} \underbrace{(u - u_f)^T \cdot R \cdot (u - u_f)}_{L(u)} dt + \underbrace{(q(t_f) - q_f)^T \cdot Q \cdot (q(t_f) - q_f)}_{\Phi(x(t_f))} \quad 
 $$
 
-The adjoint equation is given by:
+unter der Dynamik:
 
 $$
-\begin{align*}
-    \dot{\bm{p}} 
-    =
-    -
-    \frac{\partial f}{\partial \bm{x}}^T \cdot \bm{p},
-    \quad
-    \bm{p}(t_f) 
-    = \begin{bmatrix}
-        2 Q (\bm{q}(t_f) - \bm{q}_f) \\
-        \bm{0}
-    \end{bmatrix}
-\end{align*}
+\underbrace{\frac{d}{dt} \begin{bmatrix} 
+q \\
+\dot{q}
+\end{bmatrix}}_{\dot{x}} = 
+\underbrace{\begin{bmatrix}
+\dot{q} \\
+M^{-1}(q) \cdot ( - C(q,\dot{q}) \cdot \dot{q} - G(q) + u )
+\end{bmatrix}}_{f(x,u)}
 $$
 
-The gradient of the Hamiltonian is given by:
+Die adjungierte Gleichung lautet: $p'(t) = - H_x$
 
 $$
-\begin{align*}
-    \nabla J(\bm{u})
-    =
-    2 R \cdot (\bm{u} - \bm{u}_f) +     
-    \begin{bmatrix}
-        \bm{0}_2 \\
-        M^{-1}(\bm{q})
-    \end{bmatrix} \cdot 
-    \begin{bmatrix}
-        \bm{p}_{\bm{q}} \\
-        \bm{p}_{\dot{\bm{q}}}
-    \end{bmatrix}
-\end{align*}
+\dot{p} = - f_x^T \cdot p, \quad p(t_f) 
+= \begin{bmatrix}
+2 Q (q(t_f) - q_f) \\
+0
+\end{bmatrix}
 $$
+
+Der Gradient der Hamiltonfunktion lautet: $\nabla J(u) = H_u = L_u + f_u^T \cdot p$
+
+$$
+\nabla J(u)
+= 2 R \cdot (u - u_f) +     
+\begin{bmatrix}
+0_2 \\
+M^{-1}(q)
+\end{bmatrix} \cdot 
+\begin{bmatrix}
+p_{q} \\
+p_{\dot{q}}
+\end{bmatrix}
+$$
+
+<span style="color:red; font-weight:bold">Hinweis</span> 
+: Hierbei bezeichnen $p_{q},p_{\dot{q}}$ keine partiellen Ableitungen sondern die entsprechende Adjungierte Variable zum Zustand $q, \dot{q}$.
 
 
 1. Forward integration of the state equation
