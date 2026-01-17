@@ -267,18 +267,16 @@ M^{-1}(q)
 p_{q} \\
 p_{\dot{q}}
 \end{bmatrix}
+= 2 R \cdot (u - u_f) + M^{-1}(q) p_{\dot{q}}
 $$
 
-<span style="color:red; font-weight:bold">Hinweis</span> 
-: Hierbei bezeichnen $p_{q},p_{\dot{q}}$ keine partiellen Ableitungen sondern die entsprechende Adjungierte Variable zum Zustand $q, \dot{q}$.
+![](https://img.shields.io/badge/-INFO-%238B0000) Hierbei bezeichnen $p_{q},p_{\dot{q}}$ keine partiellen Ableitungen sondern die entsprechende Adjungierte Variable zum Zustand $q, \dot{q}$.
 
 
-1. Forward integration of the state equation
+1. Integration der State Equation Forward integration of the state equation
     
 $$
-    \begin{align*}
-        \bm{x}_{i+1} = \bm{x}_i + h \cdot f(\bm{x}_i, \bm{u}_i) \Rightarrow \bm{X} = \{\bm{x}_0, \ldots, \bm{x}_N\}
-    \end{align*}
+x_{i+1} = x_i + h \cdot f(x_i,u_i) \Rightarrow X = \{ x_0, \ldots, x_N \}
 $$
 
 2. Backward integration of the adjoint equation
