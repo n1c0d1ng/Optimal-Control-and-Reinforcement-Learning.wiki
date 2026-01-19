@@ -242,6 +242,10 @@ q \\
 \dot{q} \\
 M^{-1}(q) \cdot ( - C(q,\dot{q}) \cdot \dot{q} - G(q) + u )
 \end{bmatrix}}_{f(x,u)}
+= \begin{bmatrix}
+f_1 (\dot{q}_1) \\
+f_2 (\dot{q}_2) 
+\end{bmatrix}
 $$
 
 Die adjungierte Gleichung lautet: $p'(t) = - H_x$
@@ -273,58 +277,66 @@ $$
 ![](https://img.shields.io/badge/-INFO-%238B0000) Hierbei bezeichnen $p_{q},p_{\dot{q}}$ keine partiellen Ableitungen sondern die entsprechende Adjungierte Variable zum Zustand $q, \dot{q}$.
 
 
-1. Integration der State Equation Forward integration of the state equation
+1. Forward Integration State Equation
     
 $$
-x_{i+1} = x_i + h \cdot f(x_i,u_i) \Rightarrow X = \{ x_0, \ldots, x_N \}
+x_{i+1} = x_i + h \cdot f(x_i,u_i) \Rightarrow X = \\{ x_0, \ldots, x_N \\}
 $$
 
-2. Backward integration of the adjoint equation
+2. Backward integration Adjoint Equation
 
 $$
-    \begin{align*}
-        \bm{p}_N 
-        &= 
-        \begin{bmatrix}
-            2 Q (\bm{q}(t_f) - \bm{q}_f) \\
-            \bm{0}
-        \end{bmatrix} 
-        \bm{p}_{i-1} 
-        = \bm{p}_{i} + h  \cdot
-        \begin{bmatrix}
-           \bm{0}_2 & I_2 \\
-            \frac{\partial \ddot{\bm{q}}}{\partial \bm{q}}
-           &
-           \frac{\partial \ddot{\bm{q}}}{\partial \dot{\bm{q}}}
-        \end{bmatrix}
-        \cdot \bm{p}_{i}
-    \end{align*}
+p_N = 
+\begin{bmatrix}
+2 Q (q(t_f) - q_f) \\
+0
+\end{bmatrix} 
+\quad
+p_{i-1} 
+= p_{i} + h f_x (x_{i-1},u_{i-1})^T 
+\cdot p_{i}
 $$
 
-    using finite differences to compute 
+![](https://img.shields.io/badge/-WEIL-%23006400) Beachte $f_x$ ist die Ableitung der Dynamik 
 
 $$
-    \begin{align*}
-        \bm{x}_{\pm}  &= \bm{x} \pm \epsilon \cdot \bm{e}_j \; 
-        \frac{\partial \ddot{\bm{q}}}{\partial x_j}
-        \approx
-        \frac{\ddot{\bm{q}}(\bm{x}_{+}) - \ddot{\bm{q}}(\bm{x}_{-})}{2 \epsilon}
-        \Rightarrow 
-        \bm{P} = \{\bm{p}_0, \ldots, \bm{p}_N\}
-    \end{align*}
+f_x = 
+\frac{\partial \begin{bmatrix}
+\dot{q} \\ 
+\ddot{q}
+\end{bmatrix}}{\partial \begin{bmatrix}
+q & \dot{q}
+\end{bmatrix}}
+= \begin{bmatrix}
+\frac{\partial \dot{q}}{\partial q} & \frac{\partial \dot{q}}{\partial \dot{q}} \\
+\frac{\partial \ddot{q}}{\partial q} & \frac{\partial \ddot{q}}{\partial \dot{q}}
+\end{bmatrix}
+= \begin{bmatrix}
+0_2 & 1_2 \\
+\frac{\partial \ddot{q}}{\partial q} & \frac{\partial \ddot{q}}{\partial \dot{q}}
+\end{bmatrix}
 $$
 
-3. Gradient descent for $i = 0, \ldots, N-1$:
+Finite Differenzen zur Berechnung der Ableitungen
 
 $$
-    \begin{align*}
-        \bm{u}_{i+1} &= \bm{u}_i - \alpha_j \cdot 
-        \left[
-            2 R \cdot (\bm{u}_i - \bm{u}_f) + M^{-1}(\bm{q}_i) \cdot \bm{P}_{\dot{\bm{q}},i}
-        \right]  
-    \end{align*}
+x_{\pm} = x \pm \epsilon \cdot e_j \qquad
+\frac{\partial \ddot{q}}{\partial x_j}
+\approx
+\frac{\ddot{q}(x_{+}) - \ddot{q}(x_{-})}{2 \epsilon}
+\Rightarrow 
+P = \\{ p_0, \ldots, p_N \\}
 $$
 
-    by using the armijo rule to $\alpha_j$.
+3. Gradientenverfahren mit der Armijo-Schrittweite $a_j$
+
+$$
+u_{i+1} = u_i - \alpha_j \cdot 
+\left[
+2 R \cdot (u_i - u_f) + M^{-1}(q_i) \cdot P_{\dot{q},i}
+\right]  
+\quad i = 0, \ldots, N-1
+$$
+
 
 ##  [[Reinforcement Learning]]
